@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Tebak Kata Bahasa Inggris — 300 Kata</title>
+<style>
+:root{
+  --p1:#6a11cb; --p2:#2575fc; --ok:#1e9e4a; --bad:#d93025;
+  --ink:#23262b; --muted:#66707a; --line:#e6e9ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#6a11cb 0%,#2575fc 55%,#00b09b 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  padding:clamp(10px,2.5vw,28px) 12px 48px;
+  display:flex;justify-content:center;align-items:flex-start;
+}
+.screen{display:none;width:100%;max-width:680px}
+.screen.active{display:block}
+.card{
+  background:#fff;border-radius:22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+  padding:clamp(18px,4vw,34px);
+}
+/* ===== Tombol ===== */
+.btn{
+  border:none;border-radius:14px;cursor:pointer;
+  font-family:inherit;font-weight:700;
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{
+  background:linear-gradient(135deg,#f7971e,#ffd200);
+  color:#4a2c00;font-size:1.05rem;padding:14px 22px;
+  box-shadow:0 6px 16px rgba(247,151,30,.45);
+}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.blue{
+  background:linear-gradient(135deg,#2575fc,#4facfe);
+  color:#fff;font-size:1rem;padding:13px 20px;
+  box-shadow:0 6px 16px rgba(37,117,252,.4);
+}
+.btn.next{
+  background:linear-gradient(135deg,#1e9e4a,#3ccb7f);
+  color:#fff;font-size:1.05rem;padding:14px 22px;width:100%;
+  box-shadow:0 6px 16px rgba(30,158,74,.4);
+  animation:pop .25s ease;
+}
+.btn.ghost{
+  background:#fff;color:#2575fc;border:2px solid #cfe0ff;
+  font-size:1rem;padding:13px 20px;
+}
+.btn.big{width:100%;font-size:clamp(1.05rem,3vw,1.25rem);padding:16px 22px;margin-top:18px}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+/* ===== Cover ===== */
+.cover{text-align:center}
+.cover-emoji{font-size:clamp(3rem,10vw,4.2rem);line-height:1}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);margin:10px 0 6px;line-height:1.25}
+h1 .hl{background:linear-gradient(90deg,#f7971e,#ff5e62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(.9rem,2.8vw,1.02rem);margin-bottom:14px}
+.chips-mini{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin:0 0 20px;font-size:.85rem;color:#3c4652;
+}
+.chips-mini span{background:#f1f4fa;border-radius:999px;padding:4px 10px}
+.fieldlabel{display:block;text-align:left;font-weight:700;font-size:.95rem;margin:14px 0 6px}
+input[type=text],select{
+  width:100%;padding:13px 15px;font-size:1rem;font-family:inherit;
+  border:2px solid var(--line);border-radius:13px;background:#fafbfe;color:var(--ink);
+  transition:border-color .15s;
+}
+input[type=text]:focus,select:focus{outline:none;border-color:#2575fc}
+.err-msg{color:var(--bad);font-size:.88rem;text-align:left;margin-top:5px;min-height:1.1em;font-weight:600}
+.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.howto{
+  text-align:left;background:#f5f8ff;border:2px solid #dfe8ff;border-radius:16px;
+  padding:16px 18px;margin-top:18px;
+}
+.howto h2{font-size:1.05rem;margin-bottom:10px;color:#2575fc}
+.howto ol{margin:0 0 8px 20px;display:grid;gap:7px;font-size:.93rem;line-height:1.5}
+.howto .tip{font-size:.85rem;color:#7a6a00;background:#fff8e1;border-radius:10px;padding:8px 12px;line-height:1.5}
+/* ===== Layar permainan ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1rem;min-width:0}
+.who span#whoName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{
+  width:38px;height:38px;border-radius:50%;flex:0 0 38px;
+  background:linear-gradient(135deg,#6a11cb,#2575fc);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;
+}
+.topright{display:flex;align-items:center;gap:8px}
+.score-pill{background:#fff8e1;border:2px solid #ffe08a;color:#8a6d00;font-weight:800;border-radius:999px;padding:7px 14px;font-size:1rem;white-space:nowrap}
+.iconbtn{background:#f1f4fa;border:2px solid var(--line);border-radius:12px;width:40px;height:40px;font-size:1.05rem;cursor:pointer}
+.iconbtn:active{transform:scale(.94)}
+.prog-row{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.prog{flex:1;height:10px;background:#eef1f6;border-radius:999px;overflow:hidden}
+.prog>div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#6a11cb,#2575fc);transition:width .3s ease}
+.timer-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+#timerNum{
+  font-size:1.6rem;font-weight:800;min-width:58px;text-align:center;
+  border-radius:12px;padding:3px 0;color:#fff;background:#1e9e4a;
+}
+#timerNum.warn{background:#f29900}
+#timerNum.danger{background:#d93025;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.tbar{flex:1;height:14px;background:#eef1f6;border-radius:999px;overflow:hidden}
+.tbar>div{height:100%;border-radius:999px;transition:width .1s linear,background .3s}
+.tbar>div.safe{background:linear-gradient(90deg,#1e9e4a,#3ccb7f)}
+.tbar>div.warn{background:linear-gradient(90deg,#f29900,#ffbc42)}
+.tbar>div.danger{background:linear-gradient(90deg,#d93025,#ff6b5e)}
+.chip{
+  display:inline-block;margin-top:16px;color:#fff;font-weight:700;
+  border-radius:999px;padding:7px 16px;font-size:.92rem;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.ask{margin-top:18px;color:var(--muted);font-size:1rem;text-align:center}
+.word{
+  text-align:center;font-weight:800;color:#23262b;
+  font-size:clamp(1.7rem,7vw,2.6rem);margin:6px 0 16px;line-height:1.2;
+  word-break:break-word;
+}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap}
+.ansrow input{flex:1;min-width:180px;font-size:1.08rem}
+.ansrow .btn{flex:0 0 auto}
+.feedback{margin-top:16px;border-radius:16px;padding:15px 17px;animation:pop .25s ease}
+.feedback.ok{background:#e9f9ef;border:2px solid #b7ebc9;border-left:8px solid var(--ok)}
+.feedback.bad{background:#fdecec;border:2px solid #f6c7c7;border-left:8px solid var(--bad)}
+#fbTitle{font-weight:800;font-size:1.08rem;margin-bottom:4px}
+.feedback.ok #fbTitle{color:var(--ok)}
+.feedback.bad #fbTitle{color:var(--bad)}
+#fbDetail{font-size:.95rem;color:#3c4652;line-height:1.55;word-break:break-word}
+.bahasan{margin-top:11px;background:#fff8e1;border:2px dashed #ffe08a;border-radius:12px;padding:11px 13px;font-size:.95rem;line-height:1.6;color:#4a3d00}
+.bahasan-tag{display:block;font-weight:800;color:#9a7b00;font-size:.82rem;margin-bottom:4px}
+#btnNext{margin-top:14px}
+/* ===== Layar hasil ===== */
+.result{text-align:center}
+.result h2{font-size:1.08rem;text-align:left;margin:20px 0 10px;color:#2575fc}
+.res-sub{color:var(--muted);margin-bottom:8px}
+.score-big{margin:6px 0 4px}
+.score-big #resScore{font-size:clamp(2.6rem,10vw,3.8rem);font-weight:800;color:#2575fc;line-height:1}
+.score-max{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
+.stars{font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:4px;margin:8px 0 14px}
+.stars .on{color:#ffb400}
+.stars .off{color:#d8dce4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
+.stat{border-radius:14px;padding:12px 6px;font-size:.82rem;color:var(--muted);border:2px solid var(--line);background:#fafbfe}
+.stat b{display:block;font-size:1.35rem;color:var(--ink);margin-bottom:2px}
+.stat.ok{border-color:#b7ebc9;background:#e9f9ef}.stat.ok b{color:var(--ok)}
+.stat.bad{border-color:#f6c7c7;background:#fdecec}.stat.bad b{color:var(--bad)}
+.stat.to{border-color:#ffe08a;background:#fff8e1}.stat.to b{color:#b98900}
+.stat.acc{border-color:#cfe0ff;background:#f0f6ff}.stat.acc b{color:#2575fc}
+.tablewrap{overflow-x:auto;border:2px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:300px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f1f4fa;color:#3c4652;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td .mini-chip{display:inline-block;border-radius:999px;padding:2px 7px;color:#fff;font-size:.74rem;font-weight:700;white-space:nowrap}
+.wronglist{list-style:none;text-align:left;display:grid;gap:8px}
+.wronglist li{background:#fdecec;border:2px solid #f6c7c7;border-radius:12px;padding:10px 13px;font-size:.92rem;line-height:1.55}
+.wronglist li b{color:var(--bad)}
+.wronglist li .key{color:var(--ok);font-weight:800}
+.wronglist li .mine{color:#8a4a4a}
+.perfect{background:#e9f9ef;border:2px solid #b7ebc9;border-radius:12px;padding:12px;color:var(--ok);font-weight:700}
+.resbtns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.resbtns .btn{flex:1;min-width:180px}
+/* ===== Responsif ===== */
+@media (max-width:560px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .ansrow{flex-direction:column}
+  .ansrow .btn{width:100%}
+  .ansrow input{min-width:0}
+  .who{font-size:.92rem}
+  .resbtns{flex-direction:column}
+  .resbtns .btn{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LAYAR 1: COVER ============ -->
+<section id="screen-cover" class="screen active">
+  <div class="card cover">
+    <div class="cover-emoji">🎯</div>
+    <h1>Tebak Kata <span class="hl">Bahasa Inggris</span></h1>
+    <p class="sub">300 kata • kata benda, kata sifat &amp; kata kerja • 14 kategori seru</p>
+    <div class="chips-mini">
+      <span>🐾 Hewan</span><span>💪 Tubuh</span><span>🍎 Buah</span><span>🥕 Sayur</span>
+      <span>🏠 Rumah</span><span>🎒 Sekolah</span><span>👪 Keluarga</span><span>😊 Perasaan</span>
+      <span>📅 Hari</span><span>🗓️ Bulan</span><span>🏃 Kata Kerja</span><span>🌅 Kegiatan Harian</span>
+      <span>🧼 Kebersihan</span><span>🌳 Fabel</span>
+    </div>
+    <label class="fieldlabel" for="playerName">👤 Nama Pemain</label>
+    <input type="text" id="playerName" maxlength="25" placeholder="Tulis namamu di sini..." autocomplete="off">
+    <div class="err-msg" id="nameErr"></div>
+    <label class="fieldlabel" for="qCount">🔢 Jumlah Soal</label>
+    <select id="qCount">
+      <option value="10">10 soal (latihan cepat)</option>
+      <option value="20" selected>20 soal (direkomendasikan)</option>
+      <option value="30">30 soal</option>
+      <option value="50">50 soal</option>
+      <option value="100">100 soal</option>
+      <option value="300">300 soal — semua kata!</option>
+    </select>
+    <div class="howto">
+      <h2>📖 Cara Bermain</h2>
+      <ol>
+        <li>Tulis <b>nama</b>mu, pilih <b>jumlah soal</b>, lalu tekan <b>Mulai Bermain</b>.</li>
+        <li>Setiap soal menampilkan satu kata dalam <b>bahasa Indonesia</b> beserta kategorinya. Ketik artinya dalam <b>bahasa Inggris</b>.</li>
+        <li>Waktu menjawab <b>maksimal 30 detik</b> untuk setiap soal. Makin cepat menjawab, makin besar bonusnya!</li>
+        <li>Tekan tombol <b>✅ Cek Jawaban</b> (atau tombol Enter) untuk memeriksa jawabanmu.</li>
+        <li>Jawaban benar mendapat <b>10 poin + bonus waktu sampai 5 poin</b>.</li>
+        <li>Setiap soal selalu diberi <b>💡 pembahasan</b>: kata yang benar beserta contoh kalimat.</li>
+        <li>Di akhir permainan, <b>skor akhir</b>, rincian per kategori, dan daftar kata yang perlu dipelajari lagi akan ditampilkan.</li>
+      </ol>
+      <p class="tip">💡 Tips: beberapa jawaban punya bentuk lain yang juga diterima, misalnya <i>fridge</i> untuk <i>refrigerator</i>, <i>teeth</i> untuk <i>tooth</i>, atau <i>get up</i> untuk <i>wake up</i>.</p>
+    </div>
+    <button class="btn primary big" id="btnStart">🚀 Mulai Bermain</button>
+  </div>
+</section>
+
+<!-- ============ LAYAR 2: PERMAINAN ============ -->
+<section id="screen-game" class="screen">
+  <div class="card">
+    <div class="topbar">
+      <div class="who"><span class="avatar" id="avatar">A</span><span id="whoName">Nama</span></div>
+      <div class="topright">
+        <span class="score-pill" id="liveScore">⭐ 0</span>
+        <button class="iconbtn" id="btnSound" title="Hidupkan/matikan suara" aria-label="Suara">🔊</button>
+      </div>
+    </div>
+    <div class="prog-row"><span id="progText">Soal 1/20</span><div class="prog"><div id="progBar"></div></div></div>
+    <div class="timer-row">
+      <span id="timerNum">30</span>
+      <div class="tbar"><div id="tbarFill" class="safe"></div></div>
+    </div>
+    <span class="chip" id="catChip">🐾 Hewan</span>
+    <p class="ask">Apa bahasa Inggris dari:</p>
+    <div class="word" id="promptWord">“kata”</div>
+    <div class="ansrow">
+      <input type="text" id="answer" placeholder="Ketik bahasa Inggrisnya..." autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn blue" id="btnCheck">✅ Cek Jawaban</button>
+    </div>
+    <div class="feedback" id="feedback" hidden>
+      <div id="fbTitle"></div>
+      <div id="fbDetail"></div>
+      <div class="bahasan"><span class="bahasan-tag">💡 PEMBAHASAN</span><div id="fbExplain"></div></div>
+    </div>
+    <button class="btn next" id="btnNext" hidden>Lanjut ➜</button>
+  </div>
+</section>
+
+<!-- ============ LAYAR 3: HASIL ============ -->
+<section id="screen-result" class="screen">
+  <div class="card result">
+    <div class="cover-emoji" id="resEmoji">🏆</div>
+    <h1 id="resTitle">Luar Biasa!</h1>
+    <p class="res-sub" id="resName"></p>
+    <div class="score-big"><span id="resScore">0</span><span class="score-max" id="resMax">/ 300 poin</span></div>
+    <div class="stars" id="resStars"></div>
+    <div class="stats">
+      <div class="stat ok"><b id="stOk">0</b>Benar ✅</div>
+      <div class="stat bad"><b id="stBad">0</b>Salah ❌</div>
+      <div class="stat to"><b id="stTo">0</b>Waktu Habis ⏰</div>
+      <div class="stat acc"><b id="stAcc">0%</b>Akurasi 🎯</div>
+    </div>
+    <h2>📊 Rincian per Kategori</h2>
+    <div class="tablewrap">
+      <table id="catTable">
+        <thead><tr><th>Kategori</th><th>Soal</th><th>Benar</th><th>Akurasi</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h2>📚 Kata untuk Dipelajari Lagi</h2>
+    <div id="wrongArea"></div>
+    <div class="resbtns">
+      <button class="btn primary" id="btnAgain">🔄 Main Lagi</button>
+      <button class="btn ghost" id="btnHome">🏠 Kembali ke Awal</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===== KATEGORI ===== */
+const CATS=[
+{k:"hewan",n:"Hewan",s:"Hewan",i:"🐾",c:"#e64a19"},
+{k:"tubuh",n:"Anggota Tubuh",s:"Tubuh",i:"💪",c:"#d32f2f"},
+{k:"buah",n:"Buah",s:"Buah",i:"🍎",c:"#e68a00"},
+{k:"sayur",n:"Sayur",s:"Sayur",i:"🥕",c:"#2e7d32"},
+{k:"rumah",n:"Benda di Rumah",s:"Rumah",i:"🏠",c:"#1565c0"},
+{k:"sekolah",n:"Benda di Sekolah",s:"Sekolah",i:"🎒",c:"#4527a0"},
+{k:"keluarga",n:"Anggota Keluarga",s:"Keluarga",i:"👪",c:"#6a1b9a"},
+{k:"perasaan",n:"Sifat & Perasaan",s:"Perasaan",i:"😊",c:"#ad1457"},
+{k:"hari",n:"Nama Hari",s:"Hari",i:"📅",c:"#00838f"},
+{k:"bulan",n:"Nama Bulan",s:"Bulan",i:"🗓️",c:"#512da8"},
+{k:"kerja",n:"Kata Kerja",s:"Kata Kerja",i:"🏃",c:"#00695c"},
+{k:"harian",n:"Kegiatan Sehari-hari",s:"Kegiatan",i:"🌅",c:"#5d4037"},
+{k:"bersih",n:"Alat Kebersihan",s:"Kebersihan",i:"🧼",c:"#0277bd"},
+{k:"fabel",n:"Dunia Fabel",s:"Fabel",i:"🌳",c:"#33691e"}
+];
+
+/* ===== KATA BAGIAN 1 (155 kata) =====
+   Format: [bahasa Inggris, bahasa Indonesia, kategori, contoh kalimat, jawaban alternatif] */
+const WORDS_PART1=[
+/* --- Hewan (25) --- */
+["cat","kucing","hewan","I have a cat. — Saya punya kucing.",""],
+["dog","anjing","hewan","The dog is barking loudly. — Anjing itu menggonggong keras.","puppy"],
+["bird","burung","hewan","A bird is singing in the tree. — Seekor burung bernyanyi di pohon.",""],
+["fish","ikan","hewan","Fish live in the water. — Ikan hidup di dalam air.",""],
+["rabbit","kelinci","hewan","The rabbit eats carrots. — Kelinci itu makan wortel.",""],
+["cow","sapi","hewan","The cow gives us milk. — Sapi memberi kita susu.",""],
+["goat","kambing","hewan","The goat eats grass. — Kambing itu makan rumput.",""],
+["horse","kuda","hewan","He can ride a horse. — Dia bisa menunggang kuda.",""],
+["chicken","ayam","hewan","The chicken lays eggs. — Ayam itu bertelur.","hen"],
+["duck","bebek","hewan","A duck swims in the pond. — Seekor bebek berenang di kolam.",""],
+["elephant","gajah","hewan","The elephant is very big. — Gajah itu sangat besar.",""],
+["tiger","harimau","hewan","A tiger is a fierce animal. — Harimau adalah hewan yang buas.",""],
+["lion","singa","hewan","The lion is the king of the jungle. — Singa adalah raja rimba.",""],
+["monkey","monyet","hewan","The monkey eats a banana. — Monyet itu makan pisang.",""],
+["snake","ular","hewan","The snake slides on the ground. — Ular itu merayap di tanah.",""],
+["frog","katak","hewan","A frog can jump very far. — Katak bisa melompat sangat jauh.",""],
+["butterfly","kupu-kupu","hewan","The butterfly flies from flower to flower. — Kupu-kupu itu terbang dari bunga ke bunga.",""],
+["ant","semut","hewan","The ants work together. — Semut-semut itu bekerja bersama.",""],
+["mouse","tikus","hewan","The mouse runs into its hole. — Tikus itu berlari masuk ke lubangnya.",""],
+["bear","beruang","hewan","The bear likes honey. — Beruang itu suka madu.",""],
+["wolf","serigala","hewan","A wolf lives in the forest. — Serigala hidup di hutan.",""],
+["deer","rusa","hewan","The deer runs fast. — Rusa itu berlari cepat.",""],
+["camel","unta","hewan","A camel can live in the desert. — Unta bisa hidup di gurun.",""],
+["buffalo","kerbau","hewan","The buffalo helps the farmer. — Kerbau itu membantu petani.",""],
+["sheep","domba","hewan","The sheep eats grass in the field. — Domba itu makan rumput di ladang.",""],
+/* --- Anggota Tubuh (25) --- */
+["head","kepala","tubuh","She shakes her head. — Dia menggelengkan kepalanya.",""],
+["hair","rambut","tubuh","Her hair is long and black. — Rambutnya panjang dan hitam.",""],
+["face","wajah","tubuh","He washes his face every morning. — Dia mencuci wajahnya setiap pagi.",""],
+["eye","mata","tubuh","She closes her eyes. — Dia menutup matanya.","eyes"],
+["ear","telinga","tubuh","I hear music with my ears. — Saya mendengar musik dengan telinga saya.","ears"],
+["nose","hidung","tubuh","The clown has a red nose. — Badut itu punya hidung merah.",""],
+["mouth","mulut","tubuh","Open your mouth wide. — Buka mulutmu lebar-lebar.",""],
+["tooth","gigi","tubuh","The baby has a new tooth. — Bayi itu punya gigi baru.","teeth"],
+["tongue","lidah","tubuh","The dog puts out its tongue. — Anjing itu menjulurkan lidahnya.",""],
+["cheek","pipi","tubuh","Grandma kisses my cheek. — Nenek mencium pipi saya.","cheeks"],
+["chin","dagu","tubuh","There is chocolate on his chin. — Ada cokelat di dagunya.",""],
+["neck","leher","tubuh","She wears a scarf around her neck. — Dia memakai syal di lehernya.",""],
+["shoulder","bahu","tubuh","The boy carries a bag on his shoulder. — Anak laki-laki itu membawa tas di bahunya.","shoulders"],
+["arm","lengan","tubuh","My left arm hurts. — Lengan kiri saya sakit.","arms"],
+["elbow","siku","tubuh","Rest your elbow on the table. — Sandarkan sikumu di meja.","elbows"],
+["hand","tangan","tubuh","Wash your hands before eating. — Cuci tanganmu sebelum makan.","hands"],
+["finger","jari (tangan)","tubuh","She wears a ring on her finger. — Dia memakai cincin di jarinya.","fingers"],
+["stomach","perut","tubuh","My stomach is full. — Perut saya kenyang.","belly,tummy"],
+["back","punggung","tubuh","My back is itchy. — Punggung saya gatal.",""],
+["leg","kaki (tungkai)","tubuh","A giraffe has long legs. — Jerapah punya kaki yang panjang.","legs"],
+["knee","lutut","tubuh","Be careful, do not hurt your knee. — Hati-hati, jangan sampai lututmu terluka.","knees"],
+["foot","kaki (telapak kaki)","tubuh","I wash my feet before sleeping. — Saya mencuci kaki sebelum tidur.","feet"],
+["toe","jari kaki","tubuh","My toe hurts because of tight shoes. — Jari kaki saya sakit karena sepatu yang sempit.","toes"],
+["skin","kulit","tubuh","Sunscreen protects our skin. — Tabir surya melindungi kulit kita.",""],
+["nail","kuku","tubuh","I cut my nails every week. — Saya memotong kuku setiap minggu.","nails"],
+/* --- Buah (20) --- */
+["apple","apel","buah","An apple a day keeps the doctor away. — Satu apel setiap hari menjauhkan kita dari dokter.",""],
+["banana","pisang","buah","Monkeys love bananas. — Monyet sangat suka pisang.",""],
+["orange","jeruk","buah","I eat an orange every morning. — Saya makan jeruk setiap pagi.",""],
+["grape","anggur","buah","The grapes are very sweet. — Anggur-anggur itu sangat manis.","grapes"],
+["watermelon","semangka","buah","Watermelon is big and round. — Semangka besar dan bulat.",""],
+["melon","melon","buah","The melon tastes sweet and fresh. — Melon itu terasa manis dan segar.",""],
+["papaya","pepaya","buah","Papaya is good for digestion. — Pepaya bagus untuk pencernaan.",""],
+["mango","mangga","buah","The mango is ripe and yellow. — Mangga itu matang dan berwarna kuning.",""],
+["pineapple","nanas","buah","The pineapple grows in the garden. — Nanas itu tumbuh di kebun.",""],
+["strawberry","stroberi","buah","I love strawberry ice cream. — Saya suka es krim stroberi.",""],
+["coconut","kelapa","buah","We drink coconut water on the beach. — Kami minum air kelapa di pantai.",""],
+["pear","pir","buah","The pear tastes sweet and juicy. — Pir itu terasa manis dan berair.",""],
+["avocado","alpukat","buah","Avocado juice is delicious. — Jus alpukat lezat.",""],
+["durian","durian","buah","Durian smells strong but tastes good. — Durian berbau kuat tetapi rasanya enak.",""],
+["rambutan","rambutan","buah","Rambutan is sweet and hairy outside. — Rambutan manis dan berambut di bagian luar.",""],
+["starfruit","belimbing","buah","The starfruit looks like a star. — Belimbing berbentuk seperti bintang.","star fruit"],
+["lemon","lemon","buah","Add lemon to your tea. — Tambahkan lemon ke tehmu.",""],
+["cherry","ceri","buah","The cake is decorated with cherries. — Kue itu dihiasi dengan ceri.","cherries"],
+["lychee","leci","buah","Lychee is a small sweet fruit. — Leci adalah buah kecil yang manis.","litchi"],
+["soursop","sirsak","buah","Soursop juice is green and fresh. — Jus sirsak berwarna hijau dan segar.",""],
+/* --- Sayur (20) --- */
+["cabbage","kol","sayur","We make soup with cabbage. — Kami membuat sup dengan kol.",""],
+["carrot","wortel","sayur","Rabbits love carrots. — Kelinci sangat suka wortel.","carrots"],
+["potato","kentang","sayur","French fries are made from potatoes. — Kentang goreng dibuat dari kentang.","potatoes"],
+["tomato","tomat","sayur","The tomato is red and round. — Tomat itu merah dan bulat.","tomatoes"],
+["spinach","bayam","sayur","Popeye eats spinach to be strong. — Popeye makan bayam agar kuat.",""],
+["onion","bawang bombay","sayur","The onion makes me cry. — Bawang bombay membuat saya menangis.",""],
+["garlic","bawang putih","sayur","Garlic makes the food smell good. — Bawang putih membuat makanan harum.",""],
+["chili","cabai","sayur","The chili is very spicy. — Cabai itu sangat pedas.","chilli,chili pepper"],
+["cucumber","timun","sayur","I eat cucumber in my salad. — Saya makan timun di salad saya.",""],
+["eggplant","terung","sayur","Mom cooks fried eggplant. — Ibu memasak terung goreng.","aubergine"],
+["corn","jagung","sayur","We roast corn at the beach. — Kami membakar jagung di pantai.","sweet corn"],
+["green bean","buncis","sayur","Green beans are good for health. — Buncis baik untuk kesehatan.","green beans,string bean,string beans"],
+["lettuce","selada","sayur","The burger has lettuce in it. — Burger itu berisi selada.",""],
+["cauliflower","kembang kol","sayur","Cauliflower looks like a white flower. — Kembang kol tampak seperti bunga putih.",""],
+["broccoli","brokoli","sayur","Children should eat broccoli. — Anak-anak harus makan brokoli.",""],
+["mushroom","jamur","sayur","The mushroom grows on the old tree. — Jamur itu tumbuh di pohon tua.","mushrooms"],
+["pumpkin","labu","sayur","The pumpkin is big and orange. — Labu itu besar dan berwarna oranye.",""],
+["pea","kacang polong","sayur","The peas are green and small. — Kacang polong itu hijau dan kecil.","peas"],
+["celery","seledri","sayur","Add celery to the soup. — Tambahkan seledri ke dalam sup.",""],
+["radish","lobak","sayur","The radish grows under the ground. — Lobak tumbuh di dalam tanah.",""],
+/* --- Benda di Rumah (25) --- */
+["table","meja","rumah","The book is on the table. — Buku itu ada di atas meja.",""],
+["chair","kursi","rumah","Please sit on the chair. — Silakan duduk di kursi.",""],
+["bed","tempat tidur","rumah","I sleep on my bed every night. — Saya tidur di tempat tidurku setiap malam.",""],
+["pillow","bantal","rumah","The pillow is soft. — Bantal itu lembut.",""],
+["blanket","selimut","rumah","It is cold, so I use a blanket. — Cuacanya dingin, jadi saya memakai selimut.",""],
+["cupboard","lemari","rumah","The plates are in the cupboard. — Piring-piring itu ada di dalam lemari.","cabinet"],
+["sofa","sofa","rumah","Father reads a newspaper on the sofa. — Ayah membaca koran di atas sofa.","couch"],
+["lamp","lampu","rumah","Turn on the lamp, it is dark. — Nyalakan lampunya, gelap.",""],
+["mirror","cermin","rumah","She looks at herself in the mirror. — Dia melihat dirinya di depan cermin.",""],
+["window","jendela","rumah","Open the window, please. — Buka jendelanya, tolong.",""],
+["door","pintu","rumah","Close the door when you leave. — Tutup pintunya saat kamu pergi.",""],
+["wall","dinding","rumah","There is a picture on the wall. — Ada lukisan di dinding.",""],
+["floor","lantai","rumah","The floor is clean. — Lantainya bersih.",""],
+["roof","atap","rumah","The roof is red. — Atapnya berwarna merah.",""],
+["stairs","tangga","rumah","Go up the stairs to the bedroom. — Naiki tangga ke kamar tidur.","stair,staircase"],
+["curtain","gorden","rumah","The curtain is purple. — Gorden itu berwarna ungu.","curtains,drapes"],
+["plate","piring","rumah","Wash the plate after eating. — Cuci piringnya setelah makan.",""],
+["spoon","sendok","rumah","I eat soup with a spoon. — Saya makan sup dengan sendok.",""],
+["fork","garpu","rumah","He cuts the meat with a fork and knife. — Dia memotong daging dengan garpu dan pisau.",""],
+["glass","gelas","rumah","Please pour water into the glass. — Tolong tuangkan air ke dalam gelas.",""],
+["kettle","teko air","rumah","Boil water in the kettle. — Didihkan air di dalam teko itu.",""],
+["stove","kompor","rumah","Mother cooks rice on the stove. — Ibu memasak nasi di atas kompor.","cooker,gas stove"],
+["fan","kipas angin","rumah","Turn on the fan, it is hot. — Nyalakan kipas anginnya, panas.","electric fan"],
+["refrigerator","kulkas","rumah","Put the milk in the refrigerator. — Letakkan susu di dalam kulkas.","fridge"],
+["television","televisi","rumah","We watch the news on television. — Kami menonton berita di televisi.","tv"],
+/* --- Benda di Sekolah (25) --- */
+["book","buku","sekolah","I read a book every night. — Saya membaca buku setiap malam.",""],
+["pencil","pensil","sekolah","I write with a pencil. — Saya menulis dengan pensil.",""],
+["pen","pulpen","sekolah","May I borrow your pen? — Bolehkah saya meminjam pulpenmu?","ballpoint,ballpoint pen"],
+["eraser","penghapus","sekolah","I erase my mistake with an eraser. — Saya menghapus kesalahan saya dengan penghapus.","rubber"],
+["ruler","penggaris","sekolah","Draw a straight line with a ruler. — Gambarlah garis lurus dengan penggaris.",""],
+["school bag","tas sekolah","sekolah","My school bag is heavy today. — Tas sekolah saya berat hari ini.","bag,backpack,schoolbag"],
+["blackboard","papan tulis","sekolah","The teacher writes on the blackboard. — Guru menulis di papan tulis.","board,whiteboard,chalkboard"],
+["chalk","kapur","sekolah","The chalk is white. — Kapur itu berwarna putih.",""],
+["notebook","buku tulis","sekolah","Write the lesson in your notebook. — Tulislah pelajaran di buku tulismu.",""],
+["crayon","krayon","sekolah","The children color the picture with crayons. — Anak-anak mewarnai gambar dengan krayon.","crayons"],
+["scissors","gunting","sekolah","Cut the paper with scissors. — Potong kertasnya dengan gunting.","pair of scissors"],
+["glue","lem","sekolah","I stick the paper with glue. — Saya menempel kertas dengan lem.",""],
+["paper","kertas","sekolah","Do not waste paper. — Jangan memboroskan kertas.",""],
+["tape","selotip","sekolah","Father repairs the box with tape. — Ayah memperbaiki kotak dengan selotip.","sellotape,sticky tape,adhesive tape"],
+["sharpener","pengasah pensil","sekolah","My pencil is blunt, I need a sharpener. — Pensil saya tumpul, saya butuh pengasah pensil.","pencil sharpener"],
+["map","peta","sekolah","We look at the map of Indonesia. — Kami melihat peta Indonesia.",""],
+["globe","bola dunia","sekolah","The globe shows all the countries. — Bola dunia menampilkan semua negara.",""],
+["marker","spidol","sekolah","The teacher writes with a marker. — Guru menulis dengan spidol.",""],
+["pencil case","tempat pensil","sekolah","My pencil case is blue. — Tempat pensil saya berwarna biru.","pencilcase,pencil box"],
+["uniform","seragam","sekolah","I wear a uniform to school. — Saya memakai seragam ke sekolah.","school uniform"],
+["dictionary","kamus","sekolah","Look up the word in the dictionary. — Cari kata itu di dalam kamus.",""],
+["calculator","kalkulator","sekolah","Use a calculator for difficult numbers. — Gunakan kalkulator untuk angka yang sulit.",""],
+["flag","bendera","sekolah","We raise the flag every Monday. — Kami mengibarkan bendera setiap hari Senin.",""],
+["desk","meja belajar","sekolah","My desk is next to the window. — Meja belajar saya di samping jendela.",""],
+["bell","bel (sekolah)","sekolah","The bell rings at seven o'clock. — Bel berbunyi pukul tujuh.","school bell"],
+/* --- Anggota Keluarga (15) --- */
+["father","ayah","keluarga","Father goes to work early. — Ayah berangkat bekerja pagi.","dad,daddy,papa"],
+["mother","ibu","keluarga","Mother cooks delicious food. — Ibu memasak makanan yang lezat.","mom,mommy,mama"],
+["brother","saudara laki-laki","keluarga","My brother is taller than me. — Saudara laki-laki saya lebih tinggi dari saya.",""],
+["sister","saudara perempuan","keluarga","My sister helps me study. — Saudara perempuan saya membantu saya belajar.",""],
+["grandfather","kakek","keluarga","My grandfather tells funny stories. — Kakek saya menceritakan kisah yang lucu.","grandpa,granddad"],
+["grandmother","nenek","keluarga","Grandmother makes tasty cakes. — Nenek membuat kue yang lezat.","grandma"],
+["uncle","paman","keluarga","My uncle lives in the village. — Paman saya tinggal di desa.",""],
+["aunt","bibi","keluarga","My aunt brings me chocolates. — Bibi saya membawakan saya cokelat.","auntie,aunty"],
+["cousin","sepupu","keluarga","My cousin plays with me every holiday. — Sepupu saya bermain dengan saya setiap liburan.",""],
+["son","anak laki-laki","keluarga","Their son is five years old. — Anak laki-laki mereka berusia lima tahun.",""],
+["daughter","anak perempuan","keluarga","Their daughter likes to sing. — Anak perempuan mereka suka bernyanyi.",""],
+["nephew","keponakan laki-laki","keluarga","My nephew is my sister's son. — Keponakan laki-laki saya adalah anak saudara laki-laki saya.",""],
+["niece","keponakan perempuan","keluarga","My niece draws very well. — Keponakan perempuan saya menggambar dengan sangat baik.",""],
+["husband","suami","keluarga","Her husband is a doctor. — Suaminya adalah seorang dokter.",""],
+["wife","istri","keluarga","His wife teaches at school. — Istrinya mengajar di sekolah.",""]
+];
+
+/* ===== KATA BAGIAN 2 (145 kata) ===== */
+const WORDS_PART2=[
+/* --- Sifat & Perasaan (25) --- */
+["happy","senang","perasaan","I am happy today. — Saya senang hari ini.","glad"],
+["sad","sedih","perasaan","She is sad because her balloon flew away. — Dia sedih karena balonnya terbang hilang.",""],
+["angry","marah","perasaan","Do not be angry with me. — Jangan marah kepadaku.","mad"],
+["afraid","takut","perasaan","The kitten is afraid of the dog. — Anak kucing itu takut pada anjing.","scared,frightened"],
+["surprised","terkejut","perasaan","I am surprised by the gift. — Saya terkejut dengan hadiah itu.","astonished"],
+["tired","lelah","perasaan","He is tired after playing football. — Dia lelah setelah bermain sepak bola.",""],
+["sleepy","mengantuk","perasaan","The baby is sleepy. — Bayi itu mengantuk.",""],
+["hungry","lapar","perasaan","I am hungry, let us eat. — Saya lapar, mari makan.",""],
+["thirsty","haus","perasaan","After running, I feel thirsty. — Setelah berlari, saya merasa haus.",""],
+["bored","bosan","perasaan","I am bored at home. — Saya bosan di rumah.",""],
+["confused","bingung","perasaan","I am confused by this math problem. — Saya bingung dengan soal matematika ini.",""],
+["proud","bangga","perasaan","Mother is proud of my score. — Ibu bangga dengan nilai saya.",""],
+["shy","malu","perasaan","The little girl is shy in front of guests. — Anak perempuan kecil itu malu di depan tamu.","bashful"],
+["brave","berani","perasaan","The fireman is very brave. — Pemadam kebakaran itu sangat berani.","courageous"],
+["kind","baik hati","perasaan","She is kind to animals. — Dia baik hati kepada hewan.","kind-hearted,nice"],
+["smart","pintar","perasaan","My friend is smart in math. — Teman saya pintar dalam matematika.","clever,intelligent"],
+["diligent","rajin","perasaan","A diligent student always does homework. — Murid yang rajin selalu mengerjakan PR.","hardworking"],
+["lazy","malas","perasaan","Do not be lazy, wake up! — Jangan malas, bangun!",""],
+["generous","murah hati (dermawan)","perasaan","The rich man is generous to the poor. — Orang kaya itu murah hati kepada orang miskin.",""],
+["patient","sabar","perasaan","Teachers are patient with students. — Guru bersabar terhadap murid.",""],
+["grateful","bersyukur","perasaan","I am grateful for my family. — Saya bersyukur atas keluarga saya.","thankful"],
+["jealous","iri","perasaan","Do not feel jealous of others. — Jangan merasa iri kepada orang lain.","envious"],
+["worried","khawatir","perasaan","Mother is worried about the rain. — Ibu khawatir tentang hujan.",""],
+["sick","sakit","perasaan","He stays home because he is sick. — Dia tinggal di rumah karena sakit.","ill,unwell"],
+["naughty","nakal","perasaan","The naughty boy laughs loudly in class. — Anak laki-laki nakal itu tertawa keras di kelas.",""],
+/* --- Nama Hari (7) --- */
+["Monday","Senin","hari","We raise the flag on Monday. — Kami mengibarkan bendera pada hari Senin.",""],
+["Tuesday","Selasa","hari","Tuesday is the second day of the week. — Selasa adalah hari kedua dalam seminggu.",""],
+["Wednesday","Rabu","hari","Wednesday is in the middle of the school days. — Rabu berada di tengah hari sekolah dalam seminggu.",""],
+["Thursday","Kamis","hari","We have a math test on Thursday. — Kami ada ujian matematika pada hari Kamis.",""],
+["Friday","Jumat","hari","Friday is the day before the weekend. — Jumat adalah hari sebelum akhir pekan.",""],
+["Saturday","Sabtu","hari","I play with my friends on Saturday. — Saya bermain dengan teman-teman pada hari Sabtu.",""],
+["Sunday","Minggu","hari","The family eats together on Sunday. — Keluarga makan bersama pada hari Minggu.",""],
+/* --- Nama Bulan (12) --- */
+["January","Januari","bulan","New Year is in January. — Tahun Baru ada di bulan Januari.",""],
+["February","Februari","bulan","February is the shortest month. — Februari adalah bulan terpendek.",""],
+["March","Maret","bulan","March is the third month of the year. — Maret adalah bulan ketiga dalam setahun.",""],
+["April","April","bulan","It often rains in April. — Sering hujan di bulan April.",""],
+["May","Mei","bulan","May is the fifth month of the year. — Mei adalah bulan kelima dalam setahun.",""],
+["June","Juni","bulan","The semester ends in June. — Semester berakhir di bulan Juni.",""],
+["July","Juli","bulan","Many people take holidays in July. — Banyak orang berlibur di bulan Juli.",""],
+["August","Agustus","bulan","Indonesia celebrates Independence Day in August. — Indonesia merayakan Hari Kemerdekaan di bulan Agustus.",""],
+["September","September","bulan","September is the ninth month of the year. — September adalah bulan kesembilan dalam setahun.",""],
+["October","Oktober","bulan","My birthday is in October. — Ulang tahun saya ada di bulan Oktober.",""],
+["November","November","bulan","November is the eleventh month of the year. — November adalah bulan kesebelas dalam setahun.",""],
+["December","Desember","bulan","Christmas is in December. — Natal ada di bulan Desember.",""],
+/* --- Kata Kerja (35) --- */
+["eat","makan","kerja","I eat bread for breakfast. — Saya makan roti untuk sarapan.",""],
+["drink","minum","kerja","Drink a lot of water every day. — Minumlah banyak air setiap hari.",""],
+["sleep","tidur","kerja","I sleep at nine o'clock every night. — Saya tidur pukul sembilan setiap malam.",""],
+["run","berlari","kerja","The athletes run very fast. — Para atlet berlari sangat cepat.",""],
+["walk","berjalan","kerja","I walk to school every day. — Saya berjalan kaki ke sekolah setiap hari.",""],
+["jump","melompat","kerja","The frog can jump very far. — Katak itu bisa melompat sangat jauh.",""],
+["swim","berenang","kerja","They swim in the swimming pool. — Mereka berenang di kolam renang.",""],
+["fly","terbang","kerja","Birds fly in the sky. — Burung-burung terbang di langit.",""],
+["read","membaca","kerja","I read a story before bed. — Saya membaca cerita sebelum tidur.",""],
+["write","menulis","kerja","Write your name on the paper. — Tulis namamu di kertas itu.",""],
+["draw","menggambar","kerja","He draws a mountain on the paper. — Dia menggambar gunung di kertas itu.",""],
+["sing","bernyanyi","kerja","We sing a song together. — Kami bernyanyi bersama.",""],
+["dance","menari","kerja","They dance at the party. — Mereka menari di pesta.",""],
+["cook","memasak","kerja","My mother cooks fried rice. — Ibuku memasak nasi goreng.",""],
+["wash","mencuci","kerja","I wash my hands with soap. — Saya mencuci tangan dengan sabun.",""],
+["clean","membersihkan","kerja","The students clean the classroom together. — Para murid membersihkan kelas bersama-sama.",""],
+["sweep","menyapu","kerja","I sweep the floor every morning. — Saya menyapu lantai setiap pagi.",""],
+["open","membuka","kerja","Please open the door. — Tolong buka pintunya.",""],
+["close","menutup","kerja","Close the window, it is raining. — Tutup jendelanya, sedang hujan.","shut"],
+["buy","membeli","kerja","Mother buys vegetables at the market. — Ibu membeli sayur di pasar.",""],
+["sell","menjual","kerja","The farmer sells his fruits. — Petani itu menjual buah-buahnya.",""],
+["cut","memotong","kerja","I cut the paper with scissors. — Saya memotong kertas dengan gunting.",""],
+["play","bermain","kerja","The children play football in the field. — Anak-anak bermain sepak bola di lapangan.",""],
+["study","belajar","kerja","I study English every day. — Saya belajar bahasa Inggris setiap hari.","learn"],
+["teach","mengajar","kerja","The teacher teaches us mathematics. — Guru itu mengajari kami matematika.",""],
+["listen","mendengarkan","kerja","Listen to the teacher carefully. — Dengarkan gurumu dengan saksama.",""],
+["speak","berbicara","kerja","We speak English in class. — Kami berbicara bahasa Inggris di kelas.","talk"],
+["see","melihat","kerja","I can see a bird in the sky. — Saya bisa melihat burung di langit.","look"],
+["touch","menyentuh","kerja","Do not touch the hot pan. — Jangan menyentuh panci yang panas.",""],
+["smell","mencium (bau)","kerja","I smell fresh bread in the kitchen. — Saya mencium bau roti segar di dapur.",""],
+["cry","menangis","kerja","The baby cries at night. — Bayi itu menangis pada malam hari.",""],
+["laugh","tertawa","kerja","The funny story makes us laugh. — Cerita lucu itu membuat kami tertawa.",""],
+["help","membantu","kerja","I help my mother in the kitchen. — Saya membantu ibu di dapur.","assist"],
+["carry","membawa","kerja","He carries a heavy bag. — Dia membawa tas yang berat.",""],
+["climb","memanjat","kerja","Monkeys climb trees. — Monyet-monyet memanjat pohon.",""],
+/* --- Kegiatan Sehari-hari (20) --- */
+["wake up","bangun (terbangun)","harian","I wake up at five in the morning. — Saya bangun pukul lima pagi.","get up"],
+["take a bath","mandi","harian","I take a bath before school. — Saya mandi sebelum ke sekolah.","bath,bathe,take a shower,have a bath"],
+["brush teeth","menyikat gigi","harian","Brush your teeth twice a day. — Sikatlah gigimu dua kali sehari.","brush my teeth,brush your teeth,brush the teeth"],
+["get dressed","berpakaian","harian","I get dressed quickly. — Saya berpakaian dengan cepat.",""],
+["have breakfast","sarapan","harian","We have breakfast together. — Kami sarapan bersama.","eat breakfast,breakfast"],
+["go to school","pergi ke sekolah","harian","I go to school at half past six. — Saya pergi ke sekolah pukul setengah tujuh.",""],
+["do homework","mengerjakan PR","harian","I do homework after school. — Saya mengerjakan PR setelah pulang sekolah.","do my homework,do the homework"],
+["take a nap","tidur siang","harian","The baby takes a nap at noon. — Bayi itu tidur siang pada tengah hari.","nap"],
+["watch TV","menonton TV","harian","We watch TV in the evening. — Kami menonton TV pada malam hari.","watch television"],
+["tidy up","merapikan","harian","Tidy up your toys after playing. — Rapikan mainanmu setelah bermain.","tidy,clean up"],
+["water the plants","menyiram tanaman","harian","I water the plants every afternoon. — Saya menyiram tanaman setiap sore.","water plants"],
+["iron the clothes","menyetrika (baju)","harian","Mother irons the clothes neatly. — Ibu menyetrika baju dengan rapi.","iron clothes,iron my clothes"],
+["wash the dishes","mencuci piring","harian","I wash the dishes after dinner. — Saya mencuci piring setelah makan malam.","wash dishes"],
+["make the bed","menata tempat tidur","harian","I make the bed after waking up. — Saya menata tempat tidur setelah bangun.","make my bed,make bed"],
+["go shopping","pergi belanja","harian","Mother goes shopping at the market. — Ibu pergi belanja di pasar.","shopping"],
+["take a rest","beristirahat","harian","You should take a rest when tired. — Kamu harus beristirahat saat lelah.","rest,take rest"],
+["listen to music","mendengarkan musik","harian","I listen to music before studying. — Saya mendengarkan musik sebelum belajar.",""],
+["ride a bicycle","bersepeda","harian","He rides a bicycle to the shop. — Dia bersepeda ke toko.","ride a bike,ride bike,ride my bicycle,cycle"],
+["go home","pulang","harian","We go home at one o'clock. — Kami pulang pukul satu.","return home,go back home"],
+["pray","berdoa","harian","We pray before eating. — Kami berdoa sebelum makan.",""],
+/* --- Alat Kebersihan Badan & Lingkungan (20) --- */
+["soap","sabun","bersih","I wash my hands with soap. — Saya mencuci tangan dengan sabun.",""],
+["shampoo","sampo","bersih","I use shampoo to wash my hair. — Saya memakai sampo untuk mencuci rambut.",""],
+["toothbrush","sikat gigi","bersih","Change your toothbrush every three months. — Gantilah sikat gigimu setiap tiga bulan.","tooth brush"],
+["toothpaste","pasta gigi","bersih","Put toothpaste on the brush. — Letakkan pasta gigi di atas sikat.","odol"],
+["towel","handuk","bersih","Dry your body with a towel. — Keringkan tubuhmu dengan handuk.",""],
+["comb","sisir","bersih","I comb my hair with a comb. — Saya menyisir rambut dengan sisir.",""],
+["tissue","tisu","bersih","Take a tissue when you sneeze. — Ambillah tisu saat kamu bersin.",""],
+["handkerchief","sapu tangan","bersih","He wipes his sweat with a handkerchief. — Dia menyeka keringatnya dengan sapu tangan.",""],
+["bucket","ember","bersih","Fill the bucket with water. — Isi ember itu dengan air.","pail"],
+["broom","sapu","bersih","Mother sweeps the yard with a broom. — Ibu menyapu halaman dengan sapu.",""],
+["mop","pel","bersih","Use the mop to clean the floor. — Gunakan pel untuk membersihkan lantai.",""],
+["dustpan","serokan","bersih","Sweep the dirt into the dustpan. — Sapu kotoran ke dalam serokan.","dust pan"],
+["trash bin","tong sampah","bersih","Throw the trash into the trash bin. — Buang sampah ke dalam tong sampah.","trash can,garbage bin,garbage can,dustbin,wastebasket,bin"],
+["detergent","deterjen","bersih","Mother washes clothes with detergent. — Ibu mencuci baju dengan deterjen.",""],
+["nail clipper","gunting kuku","bersih","Father trims his nails with a nail clipper. — Ayah memotong kukunya dengan gunting kuku.","nail cutter,nailclipper"],
+["shower","pancuran (alat mandi)","bersih","I take a shower every morning. — Saya mandi dengan pancuran setiap pagi.","showerhead"],
+["rag","kain lap","bersih","Wipe the table with a rag. — Lap meja itu dengan kain lap.","cloth,washcloth"],
+["cotton bud","kapas lidi","bersih","Clean your ears gently with a cotton bud. — Bersihkan telingamu dengan lembut memakai kapas lidi.","cotton swab,q tip"],
+["sponge","spons","bersih","I scrub the dishes with a sponge. — Saya menggosok piring dengan spons.",""],
+["garbage bag","kantong sampah","bersih","Put the garbage in a garbage bag. — Masukkan sampah ke dalam kantong sampah.","trash bag"],
+/* --- Dunia Fabel (26) --- */
+["forest","hutan","fabel","The tiger lives in the forest. — Harimau itu hidup di hutan.","woods"],
+["tree","pohon","fabel","The birds nest in the tree. — Burung-burung itu bersarang di pohon.",""],
+["jungle","rimba (hutan belantara)","fabel","The lion is the king of the jungle. — Singa adalah raja rimba.",""],
+["river","sungai","fabel","The river flows to the sea. — Sungai itu mengalir ke laut.",""],
+["mountain","gunung","fabel","The mountain is very high. — Gunung itu sangat tinggi.",""],
+["cave","gua","fabel","The bear sleeps in the cave. — Beruang itu tidur di dalam gua.",""],
+["nest","sarang","fabel","The bird builds a nest. — Burung itu membuat sarang.",""],
+["cage","sangkar (kandang burung)","fabel","The bird sings in its cage. — Burung itu bernyanyi di dalam sangkarnya.","birdcage,bird cage"],
+["grass","rumput","fabel","The cow eats grass. — Sapi itu makan rumput.",""],
+["leaf","daun","fabel","A green leaf falls from the tree. — Sehelai daun hijau jatuh dari pohon.","leaves"],
+["flower","bunga","fabel","The garden is full of flowers. — Taman itu penuh bunga.","flowers"],
+["seed","benih (biji)","fabel","Plant the seed in the soil. — Tanamlah benih itu di dalam tanah.","seeds"],
+["root","akar","fabel","The root takes water from the soil. — Akar mengambil air dari dalam tanah.",""],
+["branch","dahan (cabang pohon)","fabel","The monkey sits on a branch. — Monyet itu duduk di atas dahan.","tree branch,bough"],
+["stone","batu","fabel","The rabbit hides behind the stone. — Kelinci itu bersembunyi di balik batu.","rock"],
+["mud","lumpur","fabel","The buffalo plays in the mud. — Kerbau itu bermain di dalam lumpur.",""],
+["hole","lubang","fabel","The mouse runs into the hole. — Tikus itu berlari masuk ke lubang.",""],
+["path","jalan setapak","fabel","We walk along the path to the river. — Kami berjalan menyusuri jalan setapak menuju sungai.","trail,pathway"],
+["sky","langit","fabel","The stars shine in the night sky. — Bintang-bintang bersinar di langit malam.",""],
+["cloud","awan","fabel","The cloud is white and soft. — Awan itu putih dan lembut.",""],
+["rain","hujan","fabel","The rain makes the plants grow. — Hujan membuat tanaman tumbuh.","rainfall"],
+["wind","angin","fabel","The wind blows the leaves. — Angin itu menerbangkan daun-daun.","breeze"],
+["sun","matahari","fabel","The sun rises in the east. — Matahari terbit dari timur.","sunshine"],
+["star","bintang","fabel","The star shines at night. — Bintang itu bersinar pada malam hari.",""],
+["wood","kayu","fabel","The table is made of wood. — Meja itu terbuat dari kayu.","timber"],
+["honey","madu","fabel","The bear eats the honey. — Beruang itu makan madu.",""]
+];
+
+/* ================= LOGIKA GAME ================= */
+const CATMAP = {};
+CATS.forEach(c => CATMAP[c.k] = c);
+const WORDS = [...WORDS_PART1, ...WORDS_PART2].map(w => ({
+  en: w[0], id: w[1], cat: w[2], ex: w[3],
+  alts: (w[4] || "").split(",").map(s => s.trim()).filter(Boolean)
+}));
+const TIME_LIMIT = 30;
+const $ = id => document.getElementById(id);
+const state = { name: "", questions: [], idx: 0, score: 0, results: [], answered: false };
+let timerId = null, timeLeft = TIME_LIMIT, soundOn = true, audioCtx = null;
+
+/* --- util --- */
+function esc(s) {
+  return (s || "").toString().replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function norm(s) {
+  return (s || "").toString().toLowerCase()
+    .replace(/[.,!?;:"'’‘()\[\]\-–—]/g, " ")
+    .replace(/\s+/g, " ").trim()
+    .replace(/^(a|an|the|to)\s+/, "")
+    .trim();
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function beep(type) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    const t = audioCtx.currentTime;
+    if (type === "ok") {
+      o.frequency.setValueAtTime(660, t);
+      o.frequency.setValueAtTime(880, t + 0.12);
+    } else {
+      o.type = "square";
+      o.frequency.setValueAtTime(170, t);
+    }
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.start(t); o.stop(t + 0.32);
+  } catch (e) { /* audio tidak tersedia */ }
+}
+function switchScreen(k) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $("screen-" + k).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* --- mulai permainan --- */
+function startGame() {
+  const inp = $("playerName"), err = $("nameErr");
+  const name = inp.value.trim().replace(/\s+/g, " ");
+  if (!name) {
+    err.textContent = "Isi dulu namamu ya, biar seru!";
+    inp.classList.add("shake");
+    setTimeout(() => inp.classList.remove("shake"), 400);
+    inp.focus();
+    return;
+  }
+  err.textContent = "";
+  state.name = name;
+  const n = parseInt($("qCount").value, 10);
+  state.questions = shuffle(WORDS).slice(0, n);
+  state.idx = 0; state.score = 0; state.results = [];
+  $("whoName").textContent = name;
+  $("avatar").textContent = name.charAt(0).toUpperCase();
+  $("liveScore").textContent = "⭐ 0";
+  switchScreen("game");
+  showQuestion();
+}
+
+/* --- soal --- */
+function showQuestion() {
+  const q = state.questions[state.idx];
+  state.answered = false;
+  $("progText").textContent = "Soal " + (state.idx + 1) + " dari " + state.questions.length;
+  $("progBar").style.width = (state.idx / state.questions.length * 100) + "%";
+  const c = CATMAP[q.cat];
+  const chip = $("catChip");
+  chip.textContent = c.i + " " + c.n;
+  chip.style.background = c.c;
+  $("promptWord").textContent = "\u201C" + q.id + "\u201D";
+  const inp = $("answer");
+  inp.value = ""; inp.disabled = false;
+  $("btnCheck").disabled = false;
+  $("feedback").hidden = true;
+  $("btnNext").hidden = true;
+  $("btnNext").textContent = (state.idx === state.questions.length - 1) ? "🏆 Lihat Skor Akhir" : "Lanjut ➜";
+  startTimer();
+  inp.focus();
+}
+
+/* --- timer 30 detik --- */
+function startTimer() {
+  stopTimer();
+  timeLeft = TIME_LIMIT;
+  renderTimer();
+  timerId = setInterval(() => {
+    timeLeft = Math.max(0, timeLeft - 0.1);
+    renderTimer();
+    if (timeLeft <= 0) { stopTimer(); onTimeout(); }
+  }, 100);
+}
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function renderTimer() {
+  const t = Math.ceil(timeLeft);
+  const num = $("timerNum"), fill = $("tbarFill");
+  num.textContent = t;
+  const cls = timeLeft <= 5 ? "danger" : (timeLeft <= 10 ? "warn" : "");
+  num.className = cls;
+  fill.className = timeLeft <= 5 ? "danger" : (timeLeft <= 10 ? "warn" : "safe");
+  fill.style.width = (timeLeft / TIME_LIMIT * 100) + "%";
+}
+
+/* --- jawab --- */
+function isCorrect(raw, q) {
+  const u = norm(raw);
+  if (!u) return false;
+  if (u === norm(q.en)) return true;
+  return q.alts.some(a => norm(a) === u);
+}
+function checkAnswer() {
+  if (state.answered) return;
+  const inp = $("answer");
+  const raw = inp.value;
+  if (!norm(raw)) {
+    inp.classList.add("shake");
+    setTimeout(() => inp.classList.remove("shake"), 400);
+    inp.focus();
+    return;
+  }
+  stopTimer();
+  state.answered = true;
+  inp.disabled = true;
+  $("btnCheck").disabled = true;
+  const q = state.questions[state.idx];
+  const ok = isCorrect(raw, q);
+  const bonus = ok ? Math.floor(timeLeft / 6) : 0;
+  const pts = ok ? 10 + bonus : 0;
+  if (ok) { state.score += pts; beep("ok"); } else { beep("bad"); }
+  state.results.push({ q: q, raw: raw.trim(), ok: ok, to: false, pts: pts });
+  $("liveScore").textContent = "⭐ " + state.score;
+  showFeedback(ok ? "ok" : "bad", raw.trim(), pts, bonus);
+}
+function onTimeout() {
+  if (state.answered) return;
+  state.answered = true;
+  $("answer").disabled = true;
+  $("btnCheck").disabled = true;
+  beep("bad");
+  const q = state.questions[state.idx];
+  state.results.push({ q: q, raw: "", ok: false, to: true, pts: 0 });
+  showFeedback("to", "", 0, 0);
+}
+function showFeedback(kind, raw, pts, bonus) {
+  const q = state.questions[state.idx];
+  const fb = $("feedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (kind === "ok" ? "ok" : "bad");
+  const title = $("fbTitle"), detail = $("fbDetail");
+  if (kind === "ok") {
+    title.textContent = "✅ Benar! +" + pts + " poin" + (bonus > 0 ? " (bonus waktu +" + bonus + ")" : "");
+    detail.innerHTML = "Jawabanmu: <b>" + esc(raw) + "</b> — tepat sekali!";
+  } else if (kind === "to") {
+    title.textContent = "⏰ Waktu Habis!";
+    detail.innerHTML = "Kunci jawaban: <b>" + esc(q.en) + "</b>. Ayo lebih cepat lagi!";
+  } else {
+    title.textContent = "❌ Belum Tepat";
+    detail.innerHTML = "Jawabanmu: <b>" + esc(raw) + "</b> • Kunci jawaban: <b>" + esc(q.en) + "</b>";
+  }
+  $("fbExplain").innerHTML =
+    "Kata <b>\u201C" + esc(q.id) + "\u201D</b> dalam bahasa Inggris adalah <b>" + esc(q.en) + "</b>.<br><i>" + esc(q.ex) + "</i>";
+  $("btnNext").hidden = false;
+  $("btnNext").focus();
+}
+function next() {
+  if (!state.answered) return;
+  state.idx++;
+  if (state.idx >= state.questions.length) showResult();
+  else showQuestion();
+}
+
+/* --- hasil akhir --- */
+function showResult() {
+  stopTimer();
+  const res = state.results, total = res.length;
+  const ok = res.filter(r => r.ok).length;
+  const to = res.filter(r => !r.ok && r.to).length;
+  const bad = total - ok - to;
+  const acc = total ? Math.round(ok / total * 100) : 0;
+  const maxScore = total * 15;
+  const stars = acc >= 90 ? 5 : acc >= 75 ? 4 : acc >= 60 ? 3 : acc >= 40 ? 2 : 1;
+  const verdict = acc >= 90 ? ["🏆", "Luar Biasa!"] : acc >= 75 ? ["🌟", "Hebat!"] :
+    acc >= 60 ? ["🎉", "Bagus!"] : acc >= 40 ? ["💪", "Cukup Baik!"] : ["🔥", "Tetap Semangat!"];
+  $("resEmoji").textContent = verdict[0];
+  $("resTitle").textContent = verdict[1];
+  $("resName").textContent = "Hei " + state.name + ", ini hasil permainanmu:";
+  $("resScore").textContent = state.score;
+  $("resMax").textContent = "/ " + maxScore + " poin";
+  let starHtml = "";
+  for (let i = 1; i <= 5; i++) starHtml += '<span class="' + (i <= stars ? "on" : "off") + '">★</span>';
+  $("resStars").innerHTML = starHtml;
+  $("stOk").textContent = ok;
+  $("stBad").textContent = bad;
+  $("stTo").textContent = to;
+  $("stAcc").textContent = acc + "%";
+
+  /* rincian per kategori */
+  const groups = {};
+  res.forEach(r => {
+    const g = groups[r.q.cat] || (groups[r.q.cat] = { n: 0, ok: 0 });
+    g.n++; if (r.ok) g.ok++;
+  });
+  let rows = "";
+  CATS.forEach(c => {
+    const g = groups[c.k];
+    if (!g) return;
+    const pct = Math.round(g.ok / g.n * 100);
+    rows += "<tr><td><span class='mini-chip' style='background:" + c.c + "'>" + c.i + " " + esc(c.s || c.n) + "</span></td><td>" + g.n + "</td><td>" + g.ok + "</td><td><b>" + pct + "%</b></td></tr>";
+  });
+  $("catTable").querySelector("tbody").innerHTML = rows;
+
+  /* daftar kata yang salah */
+  const wrongs = res.filter(r => !r.ok);
+  const area = $("wrongArea");
+  if (wrongs.length === 0) {
+    area.innerHTML = "<div class='perfect'>🎉 Tidak ada jawaban salah. Sempurna, pertahankan!</div>";
+  } else {
+    area.innerHTML = "<ul class='wronglist'>" + wrongs.map(r => {
+      const mine = r.to ? "tidak sempat menjawab (waktu habis)" : "jawabanmu: <span class='mine'>\u201C" + esc(r.raw) + "\u201D</span>";
+      return "<li>“" + esc(r.q.id) + "” → <span class='key'>" + esc(r.q.en) + "</span> — " + mine +
+        "<br><small>" + esc(r.q.ex) + "</small></li>";
+    }).join("") + "</ul>";
+  }
+  switchScreen("result");
+}
+
+/* --- event --- */
+$("btnStart").addEventListener("click", startGame);
+$("playerName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); startGame(); } });
+$("btnCheck").addEventListener("click", checkAnswer);
+$("btnNext").addEventListener("click", next);
+$("btnAgain").addEventListener("click", () => { startGame(); });
+$("btnHome").addEventListener("click", () => switchScreen("cover"));
+$("btnSound").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("btnSound").textContent = soundOn ? "🔊" : "🔇";
+});
+$("answer").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); if (!state.answered) checkAnswer(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && state.answered && !$("btnNext").hidden) { e.preventDefault(); next(); }
+});
+
+</script>
+</body>
+</html>
