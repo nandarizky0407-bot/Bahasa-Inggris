@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerita Rakyat Nusantara — Folktales — English Fun untuk SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ink:#2b3a55;--card:#fff;
+--blue:#2563eb;--blue-l:#dbeafe;
+--purple:#7c3aed;--purple-l:#ede9fe;
+--orange:#ea580c;--orange-l:#ffedd5;
+--green:#059669;--green-l:#d1fae5;
+--red:#dc2626;--red-l:#fee2e2;
+--yellow-l:#fef9c3;--pink-l:#fce7f3;
+--sky:#0ea5e9;
+--rose:#e11d48;--rose-l:#ffe4e6;--amber:#d97706;--amber-l:#fef3c7;
+--teal:#0d9488;--teal-l:#ccfbf1;
+--shadow:0 10px 30px rgba(43,58,85,.14);--radius:18px}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#ccfbf1 0%,#fef3c7 50%,#e0f2fe 100%);background-attachment:fixed;color:var(--ink);min-height:100vh}
+h1,h2,h3,h4{font-family:'Baloo 2','Nunito',cursive;line-height:1.25}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:50;box-shadow:0 2px 12px rgba(43,58,85,.08)}
+.topbar .brand{font-weight:800;font-family:'Baloo 2';font-size:1.02rem;color:var(--teal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .tools{display:flex;gap:8px;flex-shrink:0}
+.chip-btn{border:none;background:var(--teal-l);color:var(--teal);font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.83rem;transition:.15s}
+.chip-btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.progress{position:fixed;top:56px;left:0;right:0;height:5px;background:rgba(255,255,255,.55);z-index:50}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#f59e0b);transition:width .3s}
+.slide{display:none;max-width:1080px;margin:0 auto;padding:84px 20px 110px;min-height:100vh}
+.slide.active{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;background:#fff;color:var(--teal);font-weight:800;font-size:.76rem;letter-spacing:.6px;padding:5px 14px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:12px;text-transform:uppercase}
+.slide h2{font-size:2rem;margin-bottom:6px}
+.sub{color:#5b6b8c;margin-bottom:20px;font-weight:600}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* cover */
+.cover{text-align:center;padding:56px 26px;background:linear-gradient(160deg,#ffffff,#f0fdfa)}
+.cover h1{font-size:2.5rem}
+.float-emoji{font-size:2.4rem;letter-spacing:8px;margin:12px 0}
+.word-chips{margin:18px 0 24px}
+.chip{display:inline-block;background:var(--teal-l);color:#0f766e;padding:6px 14px;border-radius:999px;font-weight:800;margin:4px;font-family:'Baloo 2'}
+.hint{color:#64748b;font-size:.9rem;margin-top:16px;font-weight:600}
+/* tujuan */
+.goal{display:flex;flex-direction:column}
+.goal p{font-size:.92rem;color:#475569;font-weight:600;margin-top:6px;line-height:1.55}
+.gemoji{font-size:2.2rem}
+.tipcard{background:var(--yellow-l)}
+/* kartu kosakata */
+.gtitle{margin:20px 0 10px;font-size:1.3rem}
+.t-a{color:var(--amber)}.t-b{color:var(--blue)}.t-c{color:var(--green)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+.vcard{border-radius:16px;padding:16px;cursor:pointer;transition:.2s;user-select:none}
+.vcard:hover{transform:translateY(-5px) scale(1.02);box-shadow:var(--shadow)}
+.vword{font-family:'Baloo 2';font-size:1.45rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vphon{font-size:.82rem;color:#64748b;font-weight:700;font-family:'Nunito'}
+.vmean{font-weight:800;font-size:.93rem;margin:6px 0}
+.vex{font-size:.86rem;color:#475569;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g-a{background:var(--teal-l)}.g-a .vword{color:var(--teal)}
+.g-b{background:var(--blue-l)}.g-b .vword{color:var(--blue)}
+.g-c{background:var(--green-l)}.g-c .vword{color:var(--green)}
+.mini{border:none;background:rgba(255,255,255,.9);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.14);flex-shrink:0;transition:.15s;display:inline-flex;align-items:center;justify-content:center}
+.mini:hover{transform:scale(1.15)}
+/* kata tunjuk */
+.tw{background:linear-gradient(transparent 55%,#fde68a 55%);padding:0 3px;border-radius:4px;cursor:pointer;font-weight:800;color:#92400e}
+.mtable{width:100%;border-collapse:separate;border-spacing:10px}
+.mtable th{font-family:'Baloo 2';font-size:1rem;color:#334155;padding:6px}
+.mtable .rowlab{background:#fff;border-radius:14px;box-shadow:var(--shadow);width:132px}
+.mtable td{border-radius:16px;padding:16px 12px;box-shadow:var(--shadow);vertical-align:top;text-align:center}
+.mtable .big{font-family:'Baloo 2';font-size:1.7rem;display:block}
+.c-a{background:var(--rose-l)}.c-a .big{color:var(--rose)}
+.c-b{background:var(--amber-l)}.c-b .big{color:var(--amber)}
+.cex{font-size:.92rem;font-weight:800;margin:8px 0 6px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.mtable small{color:#64748b;font-weight:700}
+.warnbox{background:var(--yellow-l);border:2px dashed #f59e0b;border-radius:14px;padding:12px 16px;font-weight:700;margin-top:16px;line-height:1.6}
+/* formula saran */
+.formula{background:linear-gradient(135deg,var(--blue-l),var(--purple-l));border-radius:14px;padding:14px 18px;font-weight:800;text-align:center;font-size:1.05rem;margin:4px 0 16px;line-height:1.8}
+.formula b{font-family:'Baloo 2';color:var(--purple);font-size:1.18rem}
+/* wcard saran */
+.wcard{border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.wcard>p{font-weight:700;color:#475569;font-size:.92rem;margin-top:4px}
+.w-green{background:var(--green-l)}.w-green h3{color:var(--green)}
+.w-blue{background:var(--blue-l)}.w-blue h3{color:var(--blue)}
+.w-red{background:var(--red-l)}.w-red h3{color:var(--red)}
+.wex{background:rgba(255,255,255,.78);border-radius:10px;padding:8px 10px;font-weight:800;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+/* contoh kalimat */
+.exlist{display:flex;flex-direction:column;gap:10px}
+.exrow{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:13px 16px;box-shadow:var(--shadow)}
+.exrow .en{font-weight:800;font-size:1.03rem}
+.exrow .id{color:#64748b;font-size:.88rem;font-weight:600;margin-top:2px}
+/* percakapan */
+.read-container{position:relative}
+.dialogue{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.line{display:flex;gap:10px;align-items:flex-start}
+.line.right{flex-direction:row-reverse}
+.who{font-size:1.55rem;line-height:1.2}
+.bubble{background:#fff;border-radius:16px;padding:10px 15px;box-shadow:var(--shadow);max-width:78%;font-weight:600;line-height:1.5}
+.line.right .bubble{text-align:left}
+.bubble .name{display:block;font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+.b-b{background:var(--blue-l)}
+.b-p{background:var(--purple-l)}
+.b-o{background:var(--orange-l)}
+/* soal */
+.q-card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px;border-left:6px solid var(--sky)}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.q-num{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';flex-shrink:0}
+.q-type{background:var(--yellow-l);color:#a16207;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.q-text{font-weight:800;margin-bottom:12px;font-size:1.02rem;line-height:1.55}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{text-align:left;border:2px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;font-weight:700;color:var(--ink);transition:.15s;display:flex;gap:8px;font-size:.94rem}
+.opt:hover{border-color:var(--sky)}
+.opt .letter{font-weight:800;color:#94a3b8;flex-shrink:0}
+.opt.selected{border-color:var(--teal);background:var(--teal-l)}
+.opt.correct{border-color:var(--green);background:var(--green-l)}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opt:disabled{cursor:default}
+.btn{border:none;font-family:inherit;font-weight:800;border-radius:999px;padding:11px 22px;cursor:pointer;transition:.15s;font-size:.95rem}
+.btn.primary{background:linear-gradient(135deg,var(--teal),#f59e0b);color:#fff;box-shadow:0 6px 16px rgba(13,148,136,.4)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.primary:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--purple-l);color:var(--purple)}
+.btn.check{background:var(--yellow-l);color:#a16207;margin-top:10px}
+.pembahasan{margin-top:12px;background:var(--yellow-l);border-radius:12px;padding:12px 14px;font-size:.92rem;font-weight:600;border:2px dashed #f59e0b;line-height:1.6}
+.q-result{margin-left:auto;font-weight:800;font-size:.9rem}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabbtn{border:none;background:rgba(255,255,255,.85);padding:9px 16px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer;color:#64748b;box-shadow:0 3px 10px rgba(0,0,0,.06);font-size:.87rem;transition:.15s}
+.tabbtn:hover{transform:translateY(-2px)}
+.tabbtn.active{background:var(--teal);color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:pop .35s ease}
+/* latihan bicara */
+.sit-card h3{font-size:1.3rem;margin-bottom:6px}
+.ctx{background:var(--pink-l);border-radius:12px;padding:10px 14px;font-weight:700;margin-bottom:12px;line-height:1.55}
+.tutor-line{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.tav{font-size:1.5rem}
+label.turn{font-weight:800;color:var(--purple);font-size:.92rem;display:block;margin-top:8px}
+label.turn small{color:#64748b;font-weight:700}
+.st-input{width:100%;border:2px solid #e2e8f0;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:.98rem;font-weight:600;color:var(--ink);margin:6px 0 10px;background:#f8fafc}
+.st-input:focus{outline:none;border-color:var(--purple);background:#fff}
+.sample{background:var(--green-l);border-radius:12px;padding:12px 16px;margin-top:10px;font-weight:700;display:flex;flex-direction:column;gap:8px}
+.sample>div{display:flex;justify-content:space-between;align-items:center;gap:10px;line-height:1.55}
+.starmsg{color:#b45309;font-weight:800}
+/* kuis */
+.scorebox{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-weight:800}
+.finalbanner{display:none;margin-top:6px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-radius:16px;padding:18px;text-align:center;font-family:'Baloo 2';font-size:1.3rem;box-shadow:var(--shadow)}
+.finalbanner .fscore{font-size:1.1rem;font-weight:800;margin-top:4px;font-family:'Nunito'}
+/* fabel */
+.para{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+.para p{font-weight:600;line-height:1.7;flex:1}
+.moral{background:linear-gradient(135deg,var(--green-l),var(--blue-l));border-radius:16px;padding:16px 20px;font-weight:800;font-size:1.05rem;text-align:center;box-shadow:var(--shadow)}
+.moral small{display:block;font-family:'Nunito';color:#475569;font-weight:700;margin-top:4px}
+/* fitur translate & metadata cerita */
+.storymeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.storymeta span{background:var(--teal-l);color:#0f766e;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.82rem}
+#trPop{position:fixed;z-index:100;background:#fff;border:2px solid var(--teal);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;font-weight:700;font-size:.92rem;color:var(--ink);max-width:280px;display:none;line-height:1.5}
+#trPop b{color:var(--teal);font-family:'Baloo 2'}
+.skorbig{font-family:'Baloo 2';font-size:3.4rem;font-weight:800;color:var(--teal);line-height:1.15}
+/* refleksi */
+.refl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 16px}
+.refl{background:#fff;border:none;border-radius:18px;box-shadow:var(--shadow);padding:20px;cursor:pointer;font-family:inherit;font-weight:800;font-size:1rem;color:var(--ink);transition:.2s;display:flex;flex-direction:column;gap:8px;align-items:center}
+.refl:hover{transform:translateY(-4px)}
+.refl .em{font-size:2.6rem}
+.refl-msg{background:var(--green-l);border-radius:14px;padding:14px 18px;font-weight:800;text-align:center;margin-bottom:16px}
+/* kesimpulan */
+.sumcard ul{margin-top:8px;padding-left:20px;font-weight:600;line-height:1.95}
+.bigbanner{background:linear-gradient(135deg,var(--teal),#f59e0b);color:#fff;border-radius:18px;padding:18px 22px;font-weight:800;text-align:center;font-size:1.02rem;box-shadow:var(--shadow);line-height:1.8;margin-top:16px}
+/* thanks */
+.thanks{text-align:center;padding:64px 24px;background:linear-gradient(160deg,#fff,#ccfbf1)}
+.thanks h1{font-size:2.8rem}
+/* navbar & overlay */
+.navbar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;box-shadow:var(--shadow);z-index:50}
+.navbtn{border:none;width:46px;height:46px;border-radius:50%;background:var(--teal-l);font-size:1.1rem;cursor:pointer;font-weight:800;color:var(--teal);transition:.15s}
+.navbtn:hover:not(:disabled){background:var(--teal);color:#fff}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+#counter{font-weight:800;min-width:64px;text-align:center;color:#475569}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.menu-box{background:#fff;border-radius:20px;padding:24px;max-width:520px;width:92%;max-height:80vh;overflow:auto;box-shadow:var(--shadow)}
+.menu-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:none;background:#f8fafc;border-radius:12px;padding:10px 14px;margin:5px 0;cursor:pointer;font-family:inherit;font-weight:700;color:var(--ink);transition:.15s}
+.menu-item:hover{background:var(--purple-l)}
+.menu-item .n{width:26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0}
+/* confetti */
+.confetti{position:fixed;top:-20px;z-index:99;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media(max-width:720px){
+.grid2,.grid3,.opts{grid-template-columns:1fr}
+.refl-row{grid-template-columns:1fr}
+.slide{padding:74px 12px 104px}
+.slide h2{font-size:1.45rem}
+.cover h1{font-size:1.75rem}
+.mtable{border-spacing:5px}
+.mtable td{padding:10px 6px}
+.mtable .big{font-size:1.2rem}
+.mtable .rowlab{width:76px;font-size:.78rem}
+.wcard{padding:14px}
+.brand{font-size:.82rem}
+.bubble{max-width:94%}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">📚 English Fun • Cerita Rakyat Nusantara — Folktales</span>
+  <div class="tools">
+    <button class="chip-btn" id="muteBtn">🔈 Suara ON</button>
+    <button class="chip-btn" onclick="openMenu()">☰ Daftar Slide</button>
+  </div>
+</header>
+<div class="progress"><div id="progressFill"></div></div>
+<main id="deck">
+
+<section class="slide active" data-title="Cover">
+  <div class="card cover">
+    <div class="badge">English Class • Sekolah Dasar</div>
+    <div class="float-emoji">⛵ 👑 🐟 🥒 🧅 🌏</div>
+    <h1>Cerita Rakyat Nusantara:<br>Folktales from Indonesia 🌏</h1>
+    <p class="sub">Membaca dan Memahami 5 Cerita Rakyat Nusantara dalam Bahasa Inggris Sederhana<br>— dengan Fitur Terjemahan Klik-Kata!</p>
+    <div class="word-chips">
+      <span class="chip">folktale</span><span class="chip">legend</span><span class="chip">kingdom</span><span class="chip">giant</span><span class="chip">magic</span><span class="chip">promise</span><span class="chip">moral</span>
+    </div>
+    <button class="btn primary" onclick="goTo(1)">Mulai Belajar 🚀</button>
+    <p class="hint">👆 Klik kata berwarna kuning di cerita untuk melihat artinya! Klik 🔊 untuk mendengar pelafalan.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Tujuan Pembelajaran">
+  <span class="badge">Tujuan</span>
+  <h2>Apa yang Akan Kita Pelajari Hari Ini? 🎯</h2>
+  <p class="sub">Ada 5 hal seru yang menantimu. Siap? Ayo mulai!</p>
+  <div class="grid3">
+    <div class="card goal"><span class="gemoji">📚</span><h4>1. Kenali Cerita Rakyat</h4><p>Pahami apa itu <b>folktale</b> (cerita rakyat), ciri-cirinya, dan jenisnya: <i>legend, fairy tale, fable</i>.</p></div>
+    <div class="card goal"><span class="gemoji">🌏</span><h4>2. 5 Cerita Nusantara</h4><p>Baca <b>Malin Kundang, Roro Jonggrang, Legenda Danau Toba, Timun Mas</b>, dan <b>Bawang Merah Bawang Putih</b> dalam bahasa Inggris sederhana.</p></div>
+    <div class="card goal"><span class="gemoji">🔊</span><h4>3. Kosakata Cerita</h4><p>Sebelum tiap cerita, pelajari <b>kata-kata penting</b> yang akan sering muncul, lengkap dengan pelafalan dan artinya. Klik kartunya!</p></div>
+    <div class="card goal"><span class="gemoji">👆</span><h4>4. Fitur Translate</h4><p>Menemukan kata sulit saat membaca? <b>Klik kata kuningnya</b> untuk melihat artinya dalam bahasa Indonesia!</p></div>
+    <div class="card goal"><span class="gemoji">🏆</span><h4>5. 50 Pertanyaan</h4><p>Jawab <b>10 soal untuk tiap cerita</b> dengan tombol Cek Jawaban dan pembahasan. Lihat skor akhirmu di slide Skor!</p></div>
+    <div class="card goal tipcard"><span class="gemoji">💡</span><h4>Tips Penting</h4><p>Urutan belajar: baca kosakata → baca cerita sambil klik kata kuning → kerjakan 10 soal → baca pembahasannya. Ulangi untuk tiap cerita, ya!</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Materi: Apa itu Cerita Rakyat?">
+  <span class="badge">Materi</span>
+  <h2>Apa itu Cerita Rakyat? 📖</h2>
+  <p class="sub">Cerita rakyat dalam bahasa Inggris disebut <b class="tw" data-tr="cerita rakyat (cerita lama yang diwariskan turun-temurun)">folktale</b>. Ini cerita lama yang diwariskan turun-temurun dari nenek moyang kita.</p>
+  <div class="grid3">
+    <div class="wcard w-green"><h3>🗣️ Cerita Lisan</h3><p>Diwariskan dari generasi ke generasi lewat mulut ke mulut — dari kakek-nenek ke orang tua, lalu ke anak-anak.</p></div>
+    <div class="wcard w-blue"><h3>⏳ “Long Ago...”</h3><p>Cerita rakyat biasanya dimulai dengan <b>“Long ago...”</b> atau <b>“Once upon a time...”</b> yang berarti <i>“Dahulu kala...”</i>.</p></div>
+    <div class="wcard w-red"><h3>🌱 Ada Pesan Baik</h3><p>Setiap cerita punya <b>nilai moral</b> (moral of the story): sayangi orang tua, jangan tamak, jangan menipu, jadilah orang baik.</p></div>
+  </div>
+  <div class="card">
+    <table class="mtable">
+      <tr><th>Jenis 📚</th><th>Ciri 🔍</th><th>Contoh 🌏</th></tr>
+      <tr>
+        <th class="rowlab">Legend<br><small>(Legenda)</small></th>
+        <td>Kisah asal mula suatu tempat, orang, atau keajaiban — sering ada kutukan.</td>
+        <td>Malin Kundang,<br>Legenda Danau Toba,<br>Roro Jonggrang</td>
+      </tr>
+      <tr>
+        <th class="rowlab">Fairy Tale<br><small>(Dongeng)</small></th>
+        <td>Ada sihir, raksasa, putri, atau benda ajaib.</td>
+        <td>Timun Mas,<br>Bawang Merah<br>Bawang Putih</td>
+      </tr>
+      <tr>
+        <th class="rowlab">Fable<br><small>(Fabel)</small></th>
+        <td>Tokohnya hewan yang bisa berbicara.</td>
+        <td>Si Kancil dan Buaya 🦌</td>
+      </tr>
+    </table>
+  </div>
+  <div class="warnbox">💡 <b>Cara belajar hari ini:</b> 1️⃣ Baca dulu kosakata tiap cerita dan klik 🔊 untuk pelafalan. 2️⃣ Baca ceritanya — <b>klik kata berwarna kuning</b> untuk melihat artinya! 3️⃣ Jawab 10 soal, klik <b>Cek Jawaban</b>, lalu baca pembahasannya.</div>
+</section>
+
+<section class="slide" data-title="Kosakata Cerita 1">
+  <span class="badge">Kosakata Cerita 1</span>
+  <h2>Kata Penting: Malin Kundang ⛵</h2>
+  <p class="sub">Kata-kata ini akan sering muncul di cerita. Klik kartu untuk mendengar pelafalannya, lalu hafalkan sebelum membaca!</p>
+  <div class="vgrid">
+    <div class="vcard g-a" data-say="sailor" title="Klik untuk mendengar!">
+      <div class="vword">sailor<span class="vphon">/ˈseɪlər/</span></div>
+      <div class="vmean">pelaut</div>
+      <div class="vex">“Malin wanted to be a sailor.”<button class="mini" data-say="Malin wanted to be a sailor.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="ship" title="Klik untuk mendengar!">
+      <div class="vword">ship<span class="vphon">/ʃɪp/</span></div>
+      <div class="vmean">kapal</div>
+      <div class="vex">“A big ship stopped at the village.”<button class="mini" data-say="A big ship stopped at the village.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="poor" title="Klik untuk mendengar!">
+      <div class="vword">poor<span class="vphon">/pʊr/</span></div>
+      <div class="vmean">miskin</div>
+      <div class="vex">“Malin and his mother were poor.”<button class="mini" data-say="Malin and his mother were poor.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="firewood" title="Klik untuk mendengar!">
+      <div class="vword">firewood<span class="vphon">/ˈfaɪərwʊd/</span></div>
+      <div class="vmean">kayu bakar</div>
+      <div class="vex">“Malin looked for firewood.”<button class="mini" data-say="Malin looked for firewood.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="captain" title="Klik untuk mendengar!">
+      <div class="vword">captain<span class="vphon">/ˈkæptɪn/</span></div>
+      <div class="vmean">nahkoda kapal</div>
+      <div class="vex">“He asked the captain to join the ship.”<button class="mini" data-say="He asked the captain to join the ship.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="promise" title="Klik untuk mendengar!">
+      <div class="vword">promise<span class="vphon">/ˈprɒmɪs/</span></div>
+      <div class="vmean">janji</div>
+      <div class="vex">“Malin promised to come back.”<button class="mini" data-say="Malin promised to come back.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="rich" title="Klik untuk mendengar!">
+      <div class="vword">rich<span class="vphon">/rɪtʃ/</span></div>
+      <div class="vmean">kaya</div>
+      <div class="vex">“Malin became very rich.”<button class="mini" data-say="Malin became very rich.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="wife" title="Klik untuk mendengar!">
+      <div class="vword">wife<span class="vphon">/waɪf/</span></div>
+      <div class="vmean">istri</div>
+      <div class="vex">“His wife was a princess.”<button class="mini" data-say="His wife was a princess.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="ashamed" title="Klik untuk mendengar!">
+      <div class="vword">ashamed<span class="vphon">/əˈʃeɪmd/</span></div>
+      <div class="vmean">malu</div>
+      <div class="vex">“Malin was ashamed of his mother.”<button class="mini" data-say="Malin was ashamed of his mother.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="pray" title="Klik untuk mendengar!">
+      <div class="vword">pray<span class="vphon">/preɪ/</span></div>
+      <div class="vmean">berdoa</div>
+      <div class="vex">“His mother prayed on the beach.”<button class="mini" data-say="His mother prayed on the beach.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="punish" title="Klik untuk mendengar!">
+      <div class="vword">punish<span class="vphon">/ˈpʌnɪʃ/</span></div>
+      <div class="vmean">menghukum</div>
+      <div class="vex">“The mother asked God to punish Malin.”<button class="mini" data-say="The mother asked God to punish Malin.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="stone" title="Klik untuk mendengar!">
+      <div class="vword">stone<span class="vphon">/stoʊn/</span></div>
+      <div class="vmean">batu</div>
+      <div class="vex">“Malin turned into stone.”<button class="mini" data-say="Malin turned into stone.">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cerita 1: Malin Kundang">
+  <span class="badge">Cerita 1 dari 5 • Legenda</span>
+  <div class="storymeta"><span>🌏 Asal: Sumatra Barat (Minangkabau)</span><span>📜 Jenis: Legend</span><span>📄 8 Paragraf</span></div>
+  <h2>Malin Kundang ⛵</h2>
+  <p class="sub">Kisah anak kapal yang lupa daratan. Saat membaca, <b>klik kata berwarna kuning</b> untuk melihat artinya, dan klik 🔊 untuk mendengar tiap paragraf!</p>
+  <div class="read-container">
+    <button class="btn primary readall">▶ Baca Cerita</button>
+    <div class="para">
+      <p><span class="line-en">Long ago, in a small village near the beach in West Sumatra, there lived a poor boy named Malin Kundang. He lived with his mother in a small wooden house. His father was a sailor, but he never came home. Malin and his mother were very poor, but they loved each other. Every day, Malin helped his mother look for <b class="tw" data-tr="kayu bakar (potongan kayu untuk api)">firewood</b> and fruit in the forest.</span></p>
+      <button class="mini saybtn" data-say="Long ago, in a small village near the beach in West Sumatra, there lived a poor boy named Malin Kundang. He lived with his mother in a small wooden house. His father was a sailor, but he never came home. Malin and his mother were very poor, but they loved each other. Every day, Malin helped his mother look for firewood and fruit in the forest.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">One day, Malin was playing near the beach. A big <b class="tw" data-tr="kapal dagang (kapal untuk berdagang)">trading</b> ship stopped at the village. The sailors were friendly, and Malin wanted to see the ship. “Can I join your ship?” he asked the <b class="tw" data-tr="nahkoda (pemimpin kapal)">captain</b>. Malin wanted to be a sailor and find a better life.</span></p>
+      <button class="mini saybtn" data-say="One day, Malin was playing near the beach. A big trading ship stopped at the village. The sailors were friendly, and Malin wanted to see the ship. Can I join your ship? he asked the captain. Malin wanted to be a sailor and find a better life.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">His mother was sad, but she let him go. “Be a good boy, my son,” she said with <b class="tw" data-tr="air mata">tears</b> in her eyes. “Please come home when you are big.” Malin <b class="tw" data-tr="berjanji">promised</b> to come back. Then he sailed away to a far country.</span></p>
+      <button class="mini saybtn" data-say="His mother was sad, but she let him go. Be a good boy, my son, she said with tears in her eyes. Please come home when you are big. Malin promised to come back. Then he sailed away to a far country.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Many years passed. Malin became a strong sailor and worked hard. One day, he married a beautiful princess from a rich kingdom. Malin was now very rich. He had a big ship with many sailors, gold, and fine clothes.</span></p>
+      <button class="mini saybtn" data-say="Many years passed. Malin became a strong sailor and worked hard. One day, he married a beautiful princess from a rich kingdom. Malin was now very rich. He had a big ship with many sailors, gold, and fine clothes.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">One day, his big ship stopped near his old village. His mother heard the news and ran to the beach with her walking stick. She was so happy to see her son again. “Malin! My son! I am here!” she shouted.</span></p>
+      <button class="mini saybtn" data-say="One day, his big ship stopped near his old village. His mother heard the news and ran to the beach with her walking stick. She was so happy to see her son again. Malin! My son! I am here! she shouted.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Malin saw an old poor woman waving at him. He was <b class="tw" data-tr="malu (tidak ingin mengakuinya)">ashamed</b> of her, because his wife was a princess. “Who are you, old woman — I do not know you!” he said coldly. His mother cried and <b class="tw" data-tr="bermohon dengan sangat">begged</b>, “Malin, I am your mother! Please, do not do this!” But Malin pushed her away and laughed.</span></p>
+      <button class="mini saybtn" data-say="Malin saw an old poor woman waving at him. He was ashamed of her, because his wife was a princess. Who are you, old woman — I do not know you! he said coldly. His mother cried and begged, Malin, I am your mother! Please, do not do this! But Malin pushed her away and laughed.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">His mother was very angry and very sad. She <b class="tw" data-tr="berlutut">knelt</b> on the beach and prayed. “God, please <b class="tw" data-tr="menghukum">punish</b> my son. He is not a good child!” she prayed. Suddenly, the sky became dark, and a <b class="tw" data-tr="sangat besar">huge</b> storm came. Big waves hit the ship.</span></p>
+      <button class="mini saybtn" data-say="His mother was very angry and very sad. She knelt on the beach and prayed. God, please punish my son. He is not a good child! she prayed. Suddenly, the sky became dark, and a huge storm came. Big waves hit the ship.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">The ship broke into pieces, and Malin was thrown to a small rock island. When the storm stopped, Malin could not move. His body slowly turned into stone! People say that a stone on the beach there looks like a man kneeling — it is Malin Kundang, the son who broke his mother’s heart. 😢</span></p>
+      <button class="mini saybtn" data-say="The ship broke into pieces, and Malin was thrown to a small rock island. When the storm stopped, Malin could not move. His body slowly turned into stone! People say that a stone on the beach there looks like a man kneeling — it is Malin Kundang, the son who broke his mother's heart.">🔊</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Soal Cerita 1: Malin Kundang">
+  <span class="badge">Latihan Soal</span>
+  <h2>Pahami Cerita: Malin Kundang ⛵</h2>
+  <p class="sub">Jawab 10 soal berikut. Pilih jawaban, klik <b>Cek Jawaban</b> ✅, lalu baca pembahasannya!</p>
+  <div class="scorebox"><span>⭐ Skor cerita ini: <b id="s1Score">0</b>/10</span><span id="s1Done">Terjawab: 0/10</span></div>
+  <div id="q1"></div>
+  <button class="btn ghost" onclick="show(4)">📖 Baca Ulang Cerita</button>
+</section>
+
+<section class="slide" data-title="Kosakata Cerita 2">
+  <span class="badge">Kosakata Cerita 2</span>
+  <h2>Kata Penting: Roro Jonggrang 👑</h2>
+  <p class="sub">Kata-kata ini akan sering muncul di cerita. Klik kartu untuk mendengar pelafalannya, lalu hafalkan sebelum membaca!</p>
+  <div class="vgrid">
+    <div class="vcard g-a" data-say="princess" title="Klik untuk mendengar!">
+      <div class="vword">princess<span class="vphon">/ˈprɪnses/</span></div>
+      <div class="vmean">putri</div>
+      <div class="vex">“Roro Jonggrang was a princess.”<button class="mini" data-say="Roro Jonggrang was a princess.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="prince" title="Klik untuk mendengar!">
+      <div class="vword">prince<span class="vphon">/prɪns/</span></div>
+      <div class="vmean">pangeran</div>
+      <div class="vex">“Bandung Bondowoso was a giant prince.”<button class="mini" data-say="Bandung Bondowoso was a giant prince.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="kingdom" title="Klik untuk mendengar!">
+      <div class="vword">kingdom<span class="vphon">/ˈkɪŋdəm/</span></div>
+      <div class="vmean">kerajaan</div>
+      <div class="vex">“Prambanan was a beautiful kingdom.”<button class="mini" data-say="Prambanan was a beautiful kingdom.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="war" title="Klik untuk mendengar!">
+      <div class="vword">war<span class="vphon">/wɔːr/</span></div>
+      <div class="vmean">perang</div>
+      <div class="vex">“A war came to Prambanan.”<button class="mini" data-say="A war came to Prambanan.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="army" title="Klik untuk mendengar!">
+      <div class="vword">army<span class="vphon">/ˈɑːrmi/</span></div>
+      <div class="vmean">pasukan</div>
+      <div class="vex">“He came with his army.”<button class="mini" data-say="He came with his army.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="temple" title="Klik untuk mendengar!">
+      <div class="vword">temple<span class="vphon">/ˈtempəl/</span></div>
+      <div class="vmean">candi</div>
+      <div class="vex">“He must build one thousand temples.”<button class="mini" data-say="He must build one thousand temples.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="giant" title="Klik untuk mendengar!">
+      <div class="vword">giant<span class="vphon">/ˈdʒaɪənt/</span></div>
+      <div class="vmean">raksasa</div>
+      <div class="vex">“The giants worked very fast.”<button class="mini" data-say="The giants worked very fast.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="spirits" title="Klik untuk mendengar!">
+      <div class="vword">spirits<span class="vphon">/ˈspɪrɪts/</span></div>
+      <div class="vmean">makhluk halus</div>
+      <div class="vex">“The spirits helped build the temples.”<button class="mini" data-say="The spirits helped build the temples.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="midnight" title="Klik untuk mendengar!">
+      <div class="vword">midnight<span class="vphon">/ˈmɪdnaɪt/</span></div>
+      <div class="vmean">tengah malam</div>
+      <div class="vex">“The work began at midnight.”<button class="mini" data-say="The work began at midnight.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="trick" title="Klik untuk mendengar!">
+      <div class="vword">trick<span class="vphon">/trɪk/</span></div>
+      <div class="vmean">menipu / akal</div>
+      <div class="vex">“The princess tricked the giant.”<button class="mini" data-say="The princess tricked the giant.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="rooster" title="Klik untuk mendengar!">
+      <div class="vword">rooster<span class="vphon">/ˈruːstər/</span></div>
+      <div class="vmean">ayam jago</div>
+      <div class="vex">“She made the roosters crow.”<button class="mini" data-say="She made the roosters crow.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="statue" title="Klik untuk mendengar!">
+      <div class="vword">statue<span class="vphon">/ˈstætʃuː/</span></div>
+      <div class="vmean">patung</div>
+      <div class="vex">“The princess became a statue.”<button class="mini" data-say="The princess became a statue.">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cerita 2: Roro Jonggrang">
+  <span class="badge">Cerita 2 dari 5 • Legenda</span>
+  <div class="storymeta"><span>🌏 Asal: Jawa Tengah</span><span>📜 Jenis: Legend</span><span>📄 8 Paragraf</span></div>
+  <h2>Roro Jonggrang 👑</h2>
+  <p class="sub">Kisah putri pintar, seribu candi, dan pangeran raksasa. Klik kata kuning untuk melihat artinya!</p>
+  <div class="read-container">
+    <button class="btn primary readall">▶ Baca Cerita</button>
+    <div class="para">
+      <p><span class="line-en">Long ago in Central Java, there was a beautiful kingdom called Prambanan. The king had a daughter named Roro Jonggrang. She was famous for her beauty, but she was also clever and proud. People from many places came to see her.</span></p>
+      <button class="mini saybtn" data-say="Long ago in Central Java, there was a beautiful kingdom called Prambanan. The king had a daughter named Roro Jonggrang. She was famous for her beauty, but she was also clever and proud. People from many places came to see her.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">One day, a <b class="tw" data-tr="perang">war</b> came to Prambanan. A giant prince named Bandung Bondowoso <b class="tw" data-tr="menyerang">attacked</b> the kingdom with his <b class="tw" data-tr="pasukan">army</b>. The soldiers of Prambanan could not stop him, and Bandung Bondowoso won. Then he saw Roro Jonggrang and fell in love with her beauty. “You must marry me,” he said to the princess. Roro Jonggrang did not love the giant prince, but she was afraid to say no.</span></p>
+      <button class="mini saybtn" data-say="One day, a war came to Prambanan. A giant prince named Bandung Bondowoso attacked the kingdom with his army. The soldiers of Prambanan could not stop him, and Bandung Bondowoso won. Then he saw Roro Jonggrang and fell in love with her beauty. You must marry me, he said to the princess. Roro Jonggrang did not love the giant prince, but she was afraid to say no.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">So she made a clever <b class="tw" data-tr="rencana">plan</b>. “I will marry you,” she said, “but first you must build me one thousand <b class="tw" data-tr="candi-candi">temples</b> in one night. You must finish before the sun rises.” Bandung Bondowoso laughed. “That is easy for me!” he said. He called all his giants and <b class="tw" data-tr="makhluk halus">spirits</b> to help him.</span></p>
+      <button class="mini saybtn" data-say="So she made a clever plan. I will marry you, she said, but first you must build me one thousand temples in one night. You must finish before the sun rises. Bandung Bondowoso laughed. That is easy for me! he said. He called all his giants and spirits to help him.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">At <b class="tw" data-tr="tengah malam">midnight</b>, the work began. The giants worked very fast, building temples with big stones one by one. Roro Jonggrang watched from her palace. She became very afraid, because the work was almost finished.</span></p>
+      <button class="mini saybtn" data-say="At midnight, the work began. The giants worked very fast, building temples with big stones one by one. Roro Jonggrang watched from her palace. She became very afraid, because the work was almost finished.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">She quickly thought of another <b class="tw" data-tr="akal / tipu daya">trick</b>. She asked the people to <b class="tw" data-tr="menumbuk padi">pound</b> rice and make loud sounds. Then she set fire to <b class="tw" data-tr="jerami">hay</b> in the east, so the sky became red. The <b class="tw" data-tr="ayam-ayam jago">roosters</b> heard the sounds and began to <b class="tw" data-tr="berkokok">crow</b>.</span></p>
+      <button class="mini saybtn" data-say="She quickly thought of another trick. She asked the people to pound rice and make loud sounds. Then she set fire to hay in the east, so the sky became red. The roosters heard the sounds and began to crow.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">“The sun is rising!” the giants shouted. The spirits and giants ran away, because light hurts them. Bandung Bondowoso <b class="tw" data-tr="menghitung">counted</b> the temples. There were only nine hundred ninety-nine — one temple was not finished!</span></p>
+      <button class="mini saybtn" data-say="The sun is rising! the giants shouted. The spirits and giants ran away, because light hurts them. Bandung Bondowoso counted the temples. There were only nine hundred ninety-nine — one temple was not finished!">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">“You <b class="tw" data-tr="menipu (kata kerja bentuk lampau)">tricked</b> me, princess!” he shouted. He knew Roro Jonggrang’s plan. “Because you tricked me, you will become a <b class="tw" data-tr="patung">statue</b>! You will be the one thousandth temple!” With his <b class="tw" data-tr="kekuatan sihir">magic power</b>, he pointed at the princess. Suddenly, her body became stone.</span></p>
+      <button class="mini saybtn" data-say="You tricked me, princess! he shouted. He knew Roro Jonggrang's plan. Because you tricked me, you will become a statue! You will be the one thousandth temple! With his magic power, he pointed at the princess. Suddenly, her body became stone.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Now, people say the temples of Prambanan have one thousand temples, and the last one is Roro Jonggrang herself. The statues of the giants and spirits are still there too, frozen in stone. So, if you visit Central Java, remember the clever princess and the angry giant prince! People who trick others will one day meet their own trouble. 👑</span></p>
+      <button class="mini saybtn" data-say="Now, people say the temples of Prambanan have one thousand temples, and the last one is Roro Jonggrang herself. The statues of the giants and spirits are still there too, frozen in stone. So, if you visit Central Java, remember the clever princess and the angry giant prince! People who trick others will one day meet their own trouble.">🔊</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Soal Cerita 2: Roro Jonggrang">
+  <span class="badge">Latihan Soal</span>
+  <h2>Pahami Cerita: Roro Jonggrang 👑</h2>
+  <p class="sub">Jawab 10 soal berikut. Pilih jawaban, klik <b>Cek Jawaban</b> ✅, lalu baca pembahasannya!</p>
+  <div class="scorebox"><span>⭐ Skor cerita ini: <b id="s2Score">0</b>/10</span><span id="s2Done">Terjawab: 0/10</span></div>
+  <div id="q2"></div>
+  <button class="btn ghost" onclick="show(7)">📖 Baca Ulang Cerita</button>
+</section>
+
+<section class="slide" data-title="Kosakata Cerita 3">
+  <span class="badge">Kosakata Cerita 3</span>
+  <h2>Kata Penting: Legenda Danau Toba 🐟</h2>
+  <p class="sub">Kata-kata ini akan sering muncul di cerita. Klik kartu untuk mendengar pelafalannya, lalu hafalkan sebelum membaca!</p>
+  <div class="vgrid">
+    <div class="vcard g-a" data-say="fisherman" title="Klik untuk mendengar!">
+      <div class="vword">fisherman<span class="vphon">/ˈfɪʃərmən/</span></div>
+      <div class="vmean">nelayan</div>
+      <div class="vex">“Toba was a fisherman.”<button class="mini" data-say="Toba was a fisherman.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="hut" title="Klik untuk mendengar!">
+      <div class="vword">hut<span class="vphon">/hʌt/</span></div>
+      <div class="vmean">gubuk</div>
+      <div class="vex">“He lived in a small hut.”<button class="mini" data-say="He lived in a small hut.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="hook" title="Klik untuk mendengar!">
+      <div class="vword">hook<span class="vphon">/hʊk/</span></div>
+      <div class="vmean">kail pancing</div>
+      <div class="vex">“His fishing hook was heavy.”<button class="mini" data-say="His fishing hook was heavy.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="golden" title="Klik untuk mendengar!">
+      <div class="vword">golden<span class="vphon">/ˈɡoʊldən/</span></div>
+      <div class="vmean">berwarna emas</div>
+      <div class="vex">“It was a big golden fish.”<button class="mini" data-say="It was a big golden fish.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="strength" title="Klik untuk mendengar!">
+      <div class="vword">strength<span class="vphon">/streŋθ/</span></div>
+      <div class="vmean">kekuatan</div>
+      <div class="vex">“He pulled it with all his strength.”<button class="mini" data-say="He pulled it with all his strength.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="marry" title="Klik untuk mendengar!">
+      <div class="vword">marry<span class="vphon">/ˈmæri/</span></div>
+      <div class="vmean">menikah</div>
+      <div class="vex">“Toba married the beautiful woman.”<button class="mini" data-say="Toba married the beautiful woman.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="promise" title="Klik untuk mendengar!">
+      <div class="vword">promise<span class="vphon">/ˈprɒmɪs/</span></div>
+      <div class="vmean">janji</div>
+      <div class="vex">“He broke his promise.”<button class="mini" data-say="He broke his promise.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="secret" title="Klik untuk mendengar!">
+      <div class="vword">secret<span class="vphon">/ˈsiːkrət/</span></div>
+      <div class="vmean">rahasia</div>
+      <div class="vex">“That is our secret.”<button class="mini" data-say="That is our secret.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="lazy" title="Klik untuk mendengar!">
+      <div class="vword">lazy<span class="vphon">/ˈleɪzi/</span></div>
+      <div class="vmean">malas</div>
+      <div class="vex">“Samosir was a lazy boy.”<button class="mini" data-say="Samosir was a lazy boy.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="thunder" title="Klik untuk mendengar!">
+      <div class="vword">thunder<span class="vphon">/ˈθʌndər/</span></div>
+      <div class="vmean">guntur / petir</div>
+      <div class="vex">“Thunder filled the sky.”<button class="mini" data-say="Thunder filled the sky.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="lake" title="Klik untuk mendengar!">
+      <div class="vword">lake<span class="vphon">/leɪk/</span></div>
+      <div class="vmean">danau</div>
+      <div class="vex">“Lake Toba is very big.”<button class="mini" data-say="Lake Toba is very big.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="island" title="Klik untuk mendengar!">
+      <div class="vword">island<span class="vphon">/ˈaɪlənd/</span></div>
+      <div class="vmean">pulau</div>
+      <div class="vex">“There is an island in the lake.”<button class="mini" data-say="There is an island in the lake.">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cerita 3: Legenda Danau Toba">
+  <span class="badge">Cerita 3 dari 5 • Legenda</span>
+  <div class="storymeta"><span>🌏 Asal: Sumatra Utara (Batak)</span><span>📜 Jenis: Legend</span><span>📄 7 Paragraf</span></div>
+  <h2>Legenda Danau Toba 🐟</h2>
+  <p class="sub">Kisah nelayan, ikan emas ajaib, dan asal mula Danau Toba. Klik kata kuning untuk melihat artinya!</p>
+  <div class="read-container">
+    <button class="btn primary readall">▶ Baca Cerita</button>
+    <div class="para">
+      <p><span class="line-en">Long ago in North Sumatra, there was a young fisherman named Toba. He lived alone in a small hut by a river. Every morning, he went fishing in the river. He was <b class="tw" data-tr="rajin (pekerja keras)">hard-working</b> and kind. One day, he caught nothing, and he was very hungry.</span></p>
+      <button class="mini saybtn" data-say="Long ago in North Sumatra, there was a young fisherman named Toba. He lived alone in a small hut by a river. Every morning, he went fishing in the river. He was hard-working and kind. One day, he caught nothing, and he was very hungry.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Then he felt his fishing hook was heavy. He pulled it with all his strength. It was not a fish — it was a big golden fish! The fish was beautiful and <b class="tw" data-tr="berkilau">shiny</b>. But suddenly, the fish spoke! “Please do not eat me, Toba,” the fish said. “Put me back in the water, and I will help you.”</span></p>
+      <button class="mini saybtn" data-say="Then he felt his fishing hook was heavy. He pulled it with all his strength. It was not a fish — it was a big golden fish! The fish was beautiful and shiny. But suddenly, the fish spoke! Please do not eat me, Toba, the fish said. Put me back in the water, and I will help you.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Toba was very surprised, but he put the fish back into the river. In a moment, the fish became a beautiful woman! “I was the golden fish,” she said with a smile. “Thank you for your <b class="tw" data-tr="kebaikan hati">kindness</b>.” Toba fell in love with her, and after some time, they got married.</span></p>
+      <button class="mini saybtn" data-say="Toba was very surprised, but he put the fish back into the river. In a moment, the fish became a beautiful woman! I was the golden fish, she said with a smile. Thank you for your kindness. Toba fell in love with her, and after some time, they got married.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">They had one son named Samosir. He was a healthy boy, but he was lazy and liked to eat a lot. The mother always told Toba, “Never tell anyone that I was a fish. That is our secret.” Toba promised to keep it.</span></p>
+      <button class="mini saybtn" data-say="They had one son named Samosir. He was a healthy boy, but he was lazy and liked to eat a lot. The mother always told Toba, Never tell anyone that I was a fish. That is our secret. Toba promised to keep it.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">One day, Samosir took his father’s lunch to the rice field. But on the way, he was so hungry that he ate all the food! “Father, I am sorry. I ate your lunch,” he said. Toba was very angry.</span></p>
+      <button class="mini saybtn" data-say="One day, Samosir took his father's lunch to the rice field. But on the way, he was so hungry that he ate all the food! Father, I am sorry. I ate your lunch, he said. Toba was very angry.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">“You are a bad boy — you are really the son of a fish!” Toba shouted. Samosir ran home crying and told his mother. Sadly, his mother said, “Toba, you <b class="tw" data-tr="mengingkari janji">broke your promise</b>! You told our secret, and now big trouble will come!” Suddenly, the sky became dark, thunder filled the sky, and it rained very hard for many days.</span></p>
+      <button class="mini saybtn" data-say="You are a bad boy — you are really the son of a fish! Toba shouted. Samosir ran home crying and told his mother. Sadly, his mother said, Toba, you broke your promise! You told our secret, and now big trouble will come! Suddenly, the sky became dark, thunder filled the sky, and it rained very hard for many days.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Water came from everywhere, and the village was <b class="tw" data-tr="terendam banjir">flooded</b>. The rain stopped after many days. Where Toba’s village was, there was now a big and beautiful lake. People call it Lake Toba. In the middle of the lake, there is an island called Samosir Island — the name of the son. If you visit North Sumatra, you can see this beautiful lake with your own eyes!</span></p>
+      <button class="mini saybtn" data-say="Water came from everywhere, and the village was flooded. The rain stopped after many days. Where Toba's village was, there was now a big and beautiful lake. People call it Lake Toba. In the middle of the lake, there is an island called Samosir Island — the name of the son. If you visit North Sumatra, you can see this beautiful lake with your own eyes!">🔊</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Soal Cerita 3: Danau Toba">
+  <span class="badge">Latihan Soal</span>
+  <h2>Pahami Cerita: Legenda Danau Toba 🐟</h2>
+  <p class="sub">Jawab 10 soal berikut. Pilih jawaban, klik <b>Cek Jawaban</b> ✅, lalu baca pembahasannya!</p>
+  <div class="scorebox"><span>⭐ Skor cerita ini: <b id="s3Score">0</b>/10</span><span id="s3Done">Terjawab: 0/10</span></div>
+  <div id="q3"></div>
+  <button class="btn ghost" onclick="show(10)">📖 Baca Ulang Cerita</button>
+</section>
+
+<section class="slide" data-title="Kosakata Cerita 4">
+  <span class="badge">Kosakata Cerita 4</span>
+  <h2>Kata Penting: Timun Mas 🥒</h2>
+  <p class="sub">Kata-kata ini akan sering muncul di cerita. Klik kartu untuk mendengar pelafalannya, lalu hafalkan sebelum membaca!</p>
+  <div class="vgrid">
+    <div class="vcard g-a" data-say="widow" title="Klik untuk mendengar!">
+      <div class="vword">widow<span class="vphon">/ˈwɪdoʊ/</span></div>
+      <div class="vmean">janda</div>
+      <div class="vex">“Mbok Srini was a poor widow.”<button class="mini" data-say="Mbok Srini was a poor widow.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="giant" title="Klik untuk mendengar!">
+      <div class="vword">giant<span class="vphon">/ˈdʒaɪənt/</span></div>
+      <div class="vmean">raksasa</div>
+      <div class="vex">“Buto Ijo was a green giant.”<button class="mini" data-say="Buto Ijo was a green giant.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="seeds" title="Klik untuk mendengar!">
+      <div class="vword">seeds<span class="vphon">/siːdz/</span></div>
+      <div class="vmean">biji-bijian</div>
+      <div class="vex">“The giant gave her magic seeds.”<button class="mini" data-say="The giant gave her magic seeds.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="cucumber" title="Klik untuk mendengar!">
+      <div class="vword">cucumber<span class="vphon">/ˈkjuːkʌmbər/</span></div>
+      <div class="vmean">mentimun</div>
+      <div class="vex">“The cucumber grew very big.”<button class="mini" data-say="The cucumber grew very big.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="garden" title="Klik untuk mendengar!">
+      <div class="vword">garden<span class="vphon">/ˈɡɑːrdn/</span></div>
+      <div class="vmean">kebun</div>
+      <div class="vex">“She planted them in her garden.”<button class="mini" data-say="She planted them in her garden.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="golden" title="Klik untuk mendengar!">
+      <div class="vword">golden<span class="vphon">/ˈɡoʊldən/</span></div>
+      <div class="vmean">emas</div>
+      <div class="vex">“Timun Mas means golden cucumber.”<button class="mini" data-say="Timun Mas means golden cucumber.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="bag" title="Klik untuk mendengar!">
+      <div class="vword">bag<span class="vphon">/bæɡ/</span></div>
+      <div class="vmean">tas kecil</div>
+      <div class="vex">“She gave Timun Mas a magic bag.”<button class="mini" data-say="She gave Timun Mas a magic bag.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="chase" title="Klik untuk mendengar!">
+      <div class="vword">chase<span class="vphon">/tʃeɪs/</span></div>
+      <div class="vmean">mengejar</div>
+      <div class="vex">“The giant chased Timun Mas.”<button class="mini" data-say="The giant chased Timun Mas.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="needles" title="Klik untuk mendengar!">
+      <div class="vword">needles<span class="vphon">/ˈniːdəlz/</span></div>
+      <div class="vmean">jarum-jarum</div>
+      <div class="vex">“The needles became a bamboo forest.”<button class="mini" data-say="The needles became a bamboo forest.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="salt" title="Klik untuk mendengar!">
+      <div class="vword">salt<span class="vphon">/sɔːlt/</span></div>
+      <div class="vmean">garam</div>
+      <div class="vex">“The salt became a big sea.”<button class="mini" data-say="The salt became a big sea.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="shrimp paste" title="Klik untuk mendengar!">
+      <div class="vword">shrimp paste<span class="vphon">/ˈʃrɪmp peɪst/</span></div>
+      <div class="vmean">terasi</div>
+      <div class="vex">“She threw the shrimp paste.”<button class="mini" data-say="She threw the shrimp paste.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="mud" title="Klik untuk mendengar!">
+      <div class="vword">mud<span class="vphon">/mʌd/</span></div>
+      <div class="vmean">lumpur</div>
+      <div class="vex">“The giant sank into the mud.”<button class="mini" data-say="The giant sank into the mud.">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cerita 4: Timun Mas">
+  <span class="badge">Cerita 4 dari 5 • Dongeng</span>
+  <div class="storymeta"><span>🌏 Asal: Jawa</span><span>📜 Jenis: Fairy Tale</span><span>📄 8 Paragraf</span></div>
+  <h2>Timun Mas 🥒</h2>
+  <p class="sub">Kisah gadis emas yang berlari dari raksasa dengan empat benda ajaib. Klik kata kuning untuk melihat artinya!</p>
+  <div class="read-container">
+    <button class="btn primary readall">▶ Baca Cerita</button>
+    <div class="para">
+      <p><span class="line-en">Long ago, in a small village in Java, there lived a poor widow named Mbok Srini. She lived alone and felt lonely. She wanted a child very much. One day, a green giant named Buto Ijo came to her house. “I can give you a child,” said the giant, “but when she is six years old, you must give her to me.”</span></p>
+      <button class="mini saybtn" data-say="Long ago, in a small village in Java, there lived a poor widow named Mbok Srini. She lived alone and felt lonely. She wanted a child very much. One day, a green giant named Buto Ijo came to her house. I can give you a child, said the giant, but when she is six years old, you must give her to me.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Mbok Srini wanted a child so much, so she said yes. The giant gave her some magic cucumber seeds. She <b class="tw" data-tr="menanam">planted</b> them in her garden. One cucumber grew very big. When she cut it, there was a beautiful baby girl inside! The baby <b class="tw" data-tr="bersinar (bentuk lampau dari shine)">shone</b> like gold, so Mbok Srini named her Timun Mas — Golden Cucumber.</span></p>
+      <button class="mini saybtn" data-say="Mbok Srini wanted a child so much, so she said yes. The giant gave her some magic cucumber seeds. She planted them in her garden. One cucumber grew very big. When she cut it, there was a beautiful baby girl inside! The baby shone like gold, so Mbok Srini named her Timun Mas — Golden Cucumber.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Timun Mas grew into a kind and smart girl. They lived happily for some years. But when Timun Mas was six years old, the giant came back. “Give me Timun Mas!” Buto Ijo shouted with his loud voice.</span></p>
+      <button class="mini saybtn" data-say="Timun Mas grew into a kind and smart girl. They lived happily for some years. But when Timun Mas was six years old, the giant came back. Give me Timun Mas! Buto Ijo shouted with his loud voice.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Mbok Srini was very afraid. “Run, Timun Mas! Run to the forest!” she cried. Before her daughter ran, Mbok Srini gave her a small magic bag. Inside the bag, there were four magic things: cucumber seeds, needles, salt, and shrimp paste.</span></p>
+      <button class="mini saybtn" data-say="Mbok Srini was very afraid. Run, Timun Mas! Run to the forest! she cried. Before her daughter ran, Mbok Srini gave her a small magic bag. Inside the bag, there were four magic things: cucumber seeds, needles, salt, and shrimp paste.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Buto Ijo chased Timun Mas with big steps. “Stop, little girl!” he <b class="tw" data-tr="mengaum (berteriak keras)">roared</b>. Timun Mas threw the cucumber seeds behind her. Suddenly, a wide cucumber field grew everywhere. The giant stopped to eat the cucumbers, but he was fast and chased her again.</span></p>
+      <button class="mini saybtn" data-say="Buto Ijo chased Timun Mas with big steps. Stop, little girl! he roared. Timun Mas threw the cucumber seeds behind her. Suddenly, a wide cucumber field grew everywhere. The giant stopped to eat the cucumbers, but he was fast and chased her again.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Timun Mas threw the needles. They became a bamboo forest with sharp <b class="tw" data-tr="duri">thorns</b>. The giant hurt his feet, but he chased her again. Then Timun Mas threw the salt, and it became a very big sea.</span></p>
+      <button class="mini saybtn" data-say="Timun Mas threw the needles. They became a bamboo forest with sharp thorns. The giant hurt his feet, but he chased her again. Then Timun Mas threw the salt, and it became a very big sea.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Timun Mas was very tired now. She threw the last thing — the shrimp paste. Suddenly, the paste became a big sea of hot <b class="tw" data-tr="mendidih">boiling</b> mud! The giant fell into it, <b class="tw" data-tr="tenggelam">sank</b> deep, and never came back.</span></p>
+      <button class="mini saybtn" data-say="Timun Mas was very tired now. She threw the last thing — the shrimp paste. Suddenly, the paste became a big sea of hot boiling mud! The giant fell into it, sank deep, and never came back.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Timun Mas ran home safely and hugged Mbok Srini. They were very happy, and the village was safe from the giant forever. Timun Mas was a brave girl — with her <b class="tw" data-tr="kecerdasan">cleverness</b>, she saved her own life. ✨</span></p>
+      <button class="mini saybtn" data-say="Timun Mas ran home safely and hugged Mbok Srini. They were very happy, and the village was safe from the giant forever. Timun Mas was a brave girl — with her cleverness, she saved her own life.">🔊</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Soal Cerita 4: Timun Mas">
+  <span class="badge">Latihan Soal</span>
+  <h2>Pahami Cerita: Timun Mas 🥒</h2>
+  <p class="sub">Jawab 10 soal berikut. Pilih jawaban, klik <b>Cek Jawaban</b> ✅, lalu baca pembahasannya!</p>
+  <div class="scorebox"><span>⭐ Skor cerita ini: <b id="s4Score">0</b>/10</span><span id="s4Done">Terjawab: 0/10</span></div>
+  <div id="q4"></div>
+  <button class="btn ghost" onclick="show(13)">📖 Baca Ulang Cerita</button>
+</section>
+
+<section class="slide" data-title="Kosakata Cerita 5">
+  <span class="badge">Kosakata Cerita 5</span>
+  <h2>Kata Penting: Bawang Merah Bawang Putih 🧅</h2>
+  <p class="sub">Kata-kata ini akan sering muncul di cerita. Klik kartu untuk mendengar pelafalannya, lalu hafalkan sebelum membaca!</p>
+  <div class="vgrid">
+    <div class="vcard g-a" data-say="stepmother" title="Klik untuk mendengar!">
+      <div class="vword">stepmother<span class="vphon">/ˈstepˌmʌðər/</span></div>
+      <div class="vmean">ibu tiri</div>
+      <div class="vex">“Her stepmother did not like her.”<button class="mini" data-say="Her stepmother did not like her.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="stepsister" title="Klik untuk mendengar!">
+      <div class="vword">stepsister<span class="vphon">/ˈstepˌsɪstər/</span></div>
+      <div class="vmean">saudara tiri perempuan</div>
+      <div class="vex">“Bawang Merah was her stepsister.”<button class="mini" data-say="Bawang Merah was her stepsister.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="chores" title="Klik untuk mendengar!">
+      <div class="vword">chores<span class="vphon">/tʃɔːrz/</span></div>
+      <div class="vmean">pekerjaan rumah</div>
+      <div class="vex">“Bawang Putih did all the chores.”<button class="mini" data-say="Bawang Putih did all the chores.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="patient" title="Klik untuk mendengar!">
+      <div class="vword">patient<span class="vphon">/ˈpeɪʃnt/</span></div>
+      <div class="vmean">sabar</div>
+      <div class="vex">“She always stayed patient.”<button class="mini" data-say="She always stayed patient.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="shirt" title="Klik untuk mendengar!">
+      <div class="vword">shirt<span class="vphon">/ʃɜːrt/</span></div>
+      <div class="vmean">kemeja / baju</div>
+      <div class="vex">“The favorite shirt floated away.”<button class="mini" data-say="The favorite shirt floated away.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="politely" title="Klik untuk mendengar!">
+      <div class="vword">politely<span class="vphon">/pəˈlaɪtli/</span></div>
+      <div class="vmean">dengan sopan</div>
+      <div class="vex">“She asked the old woman politely.”<button class="mini" data-say="She asked the old woman politely.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="sweep" title="Klik untuk mendengar!">
+      <div class="vword">sweep<span class="vphon">/swiːp/</span></div>
+      <div class="vmean">menyapu</div>
+      <div class="vex">“She swept the floor happily.”<button class="mini" data-say="She swept the floor happily.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="greedy" title="Klik untuk mendengar!">
+      <div class="vword">greedy<span class="vphon">/ˈɡriːdi/</span></div>
+      <div class="vmean">tamak / serakah</div>
+      <div class="vex">“She did not want to be greedy.”<button class="mini" data-say="She did not want to be greedy.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="pumpkin" title="Klik untuk mendengar!">
+      <div class="vword">pumpkin<span class="vphon">/ˈpʌmpkɪn/</span></div>
+      <div class="vmean">labu</div>
+      <div class="vex">“She chose the small pumpkin.”<button class="mini" data-say="She chose the small pumpkin.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="jewels" title="Klik untuk mendengar!">
+      <div class="vword">jewels<span class="vphon">/ˈdʒuːəlz/</span></div>
+      <div class="vmean">permata</div>
+      <div class="vex">“Gold and jewels came out!”<button class="mini" data-say="Gold and jewels came out!">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="jealous" title="Klik untuk mendengar!">
+      <div class="vword">jealous<span class="vphon">/ˈdʒeləs/</span></div>
+      <div class="vmean">iri hati</div>
+      <div class="vex">“Bawang Merah was jealous.”<button class="mini" data-say="Bawang Merah was jealous.">🔊</button></div>
+    </div>
+    <div class="vcard g-a" data-say="wasps" title="Klik untuk mendengar!">
+      <div class="vword">wasps<span class="vphon">/wɒsps/</span></div>
+      <div class="vmean">tawon-tawon</div>
+      <div class="vex">“Wasps came out of the pumpkin!”<button class="mini" data-say="Wasps came out of the pumpkin!">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cerita 5: Bawang Merah Bawang Putih">
+  <span class="badge">Cerita 5 dari 5 • Dongeng</span>
+  <div class="storymeta"><span>🌏 Asal: Riau / Lampung</span><span>📜 Jenis: Fairy Tale</span><span>📄 8 Paragraf</span></div>
+  <h2>Bawang Merah Bawang Putih 🧅</h2>
+  <p class="sub">Kisah gadis sabar, labu ajaib, dan pembalasan yang manis. Klik kata kuning untuk melihat artinya!</p>
+  <div class="read-container">
+    <button class="btn primary readall">▶ Baca Cerita</button>
+    <div class="para">
+      <p><span class="line-en">Once upon a time, in a small village, there lived a pretty girl named Bawang Putih. Her mother died when she was little, so her father married again. Now she had a stepmother and a stepsister named Bawang Merah. The stepmother and Bawang Merah did not like her. Bawang Merah was lazy and <b class="tw" data-tr="manja">spoiled</b>.</span></p>
+      <button class="mini saybtn" data-say="Once upon a time, in a small village, there lived a pretty girl named Bawang Putih. Her mother died when she was little, so her father married again. Now she had a stepmother and a stepsister named Bawang Merah. The stepmother and Bawang Merah did not like her. Bawang Merah was lazy and spoiled.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Every day, Bawang Putih did all the house chores. She washed the clothes, cleaned the house, and cooked the food. Bawang Merah only played and slept. If Bawang Putih made a small mistake, her stepmother was very angry. But Bawang Putih always stayed patient and kind.</span></p>
+      <button class="mini saybtn" data-say="Every day, Bawang Putih did all the house chores. She washed the clothes, cleaned the house, and cooked the food. Bawang Merah only played and slept. If Bawang Putih made a small mistake, her stepmother was very angry. But Bawang Putih always stayed patient and kind.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">One day, Bawang Putih washed clothes in the river. She worked hard from morning until afternoon. She was so tired that she did not see the river take her stepmother’s favorite shirt away! The shirt <b class="tw" data-tr="hanyut (mengapung pergi)">floated</b> down the river.</span></p>
+      <button class="mini saybtn" data-say="One day, Bawang Putih washed clothes in the river. She worked hard from morning until afternoon. She was so tired that she did not see the river take her stepmother's favorite shirt away! The shirt floated down the river.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">Bawang Putih was afraid to go home, so she walked along the river to look for the shirt. She met an old woman in a small hut. “Grandma, did you see a shirt in the river?” she asked politely. “Yes, I did,” said the old woman, “but first, help me with my chores — sweep the floor, cook rice, and get water.” Bawang Putih worked happily and did everything well.</span></p>
+      <button class="mini saybtn" data-say="Bawang Putih was afraid to go home, so she walked along the river to look for the shirt. She met an old woman in a small hut. Grandma, did you see a shirt in the river? she asked politely. Yes, I did, said the old woman, but first, help me with my chores — sweep the floor, cook rice, and get water. Bawang Putih worked happily and did everything well.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">The old woman was happy with her work. “You are a kind girl,” she said. She gave back the shirt and said, “You may take one pumpkin — the big one or the small one.” Bawang Putih thanked her and chose the small pumpkin, because she did not want to be greedy.</span></p>
+      <button class="mini saybtn" data-say="The old woman was happy with her work. You are a kind girl, she said. She gave back the shirt and said, You may take one pumpkin — the big one or the small one. Bawang Putih thanked her and chose the small pumpkin, because she did not want to be greedy.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">At home, Bawang Putih opened the pumpkin. Wow! Gold, jewels, and beautiful clothes came out! Her stepmother and Bawang Merah were surprised and jealous. Bawang Merah wanted the same gift too.</span></p>
+      <button class="mini saybtn" data-say="At home, Bawang Putih opened the pumpkin. Wow! Gold, jewels, and beautiful clothes came out! Her stepmother and Bawang Merah were surprised and jealous. Bawang Merah wanted the same gift too.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">So the next day, Bawang Merah threw a shirt into the river <b class="tw" data-tr="sengaja">on purpose</b>. She found the same old woman, but she was lazy and <b class="tw" data-tr="tidak sopan">rude</b>. She broke the <b class="tw" data-tr="periuk / panci tanah">pots</b> and only wanted the gift. The old woman gave her a pumpkin too, and Bawang Merah quickly chose the biggest one. At home, she and her mother opened it. But instead of gold, snakes, wasps, and rubbish came out! They ran away, <b class="tw" data-tr="berteriak">screaming</b>.</span></p>
+      <button class="mini saybtn" data-say="So the next day, Bawang Merah threw a shirt into the river on purpose. She found the same old woman, but she was lazy and rude. She broke the pots and only wanted the gift. The old woman gave her a pumpkin too, and Bawang Merah quickly chose the biggest one. At home, she and her mother opened it. But instead of gold, snakes, wasps, and rubbish came out! They ran away, screaming.">🔊</button>
+    </div>
+    <div class="para">
+      <p><span class="line-en">They were so ashamed. Bawang Putih’s father came home and heard everything, and he was proud of his kind daughter. From that day, the stepmother and Bawang Merah changed and were kind to Bawang Putih. The story teaches us: good hearts bring good things, and bad hearts bring bad things. 💎</span></p>
+      <button class="mini saybtn" data-say="They were so ashamed. Bawang Putih's father came home and heard everything, and he was proud of his kind daughter. From that day, the stepmother and Bawang Merah changed and were kind to Bawang Putih. The story teaches us: good hearts bring good things, and bad hearts bring bad things.">🔊</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Soal Cerita 5: Bawang Merah Bawang Putih">
+  <span class="badge">Latihan Soal</span>
+  <h2>Pahami Cerita: Bawang Merah Bawang Putih 🧅</h2>
+  <p class="sub">Jawab 10 soal terakhir. Pilih jawaban, klik <b>Cek Jawaban</b> ✅, lalu baca pembahasannya!</p>
+  <div class="scorebox"><span>⭐ Skor cerita ini: <b id="s5Score">0</b>/10</span><span id="s5Done">Terjawab: 0/10</span></div>
+  <div id="q5"></div>
+  <button class="btn ghost" onclick="show(16)">📖 Baca Ulang Cerita</button>
+</section>
+
+<section class="slide" data-title="Skor Kamu">
+  <span class="badge">Hasil Belajar</span>
+  <h2>Skor Kamu 🏆</h2>
+  <p class="sub">Ini hasil jawabanmu dari 50 soal di 5 cerita rakyat. Kerjakan semua soal, lalu lihat hasilmu di sini!</p>
+  <div class="card" style="text-align:center">
+    <div class="gemoji" id="skorEmoji" style="font-size:3.2rem">🎓</div>
+    <div class="skorbig" id="skorBig">0/50</div>
+    <div id="skorPct" style="font-weight:800;color:#64748b;margin-top:6px">Terjawab: 0/50 • Ketepatan: 0%</div>
+    <div id="skorMsg" style="font-weight:800;margin-top:8px">Ayo kerjakan soal di slide tiap cerita, lalu kembali ke sini! 💪</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <table class="mtable">
+      <tr><th>Cerita Rakyat 📖</th><th>Jenis 📜</th><th>Skor ⭐</th></tr>
+      <tr><th class="rowlab">1. Malin Kundang</th><td>Legend</td><td id="r1">0/10</td></tr>
+      <tr><th class="rowlab">2. Roro Jonggrang</th><td>Legend</td><td id="r2">0/10</td></tr>
+      <tr><th class="rowlab">3. Legenda Danau Toba</th><td>Legend</td><td id="r3">0/10</td></tr>
+      <tr><th class="rowlab">4. Timun Mas</th><td>Fairy Tale</td><td id="r4">0/10</td></tr>
+      <tr><th class="rowlab">5. Bawang Merah Bawang Putih</th><td>Fairy Tale</td><td id="r5">0/10</td></tr>
+    </table>
+  </div>
+  <div class="bigbanner" id="skorBanner">🎯 Kerjakan semua 50 soal agar skormu lengkap!</div>
+</section>
+
+<section class="slide" data-title="Kesimpulan">
+  <span class="badge">Kesimpulan</span>
+  <h2>Ingat 3 Hal Ini! 📌</h2>
+  <p class="sub">Ini rangkuman materi hari ini. Simpan baik-baik di kepalamu, ya!</p>
+  <div class="grid3">
+    <div class="card sumcard" style="background:var(--teal-l)">
+      <h3 style="color:var(--teal)">📖 Cerita Rakyat (Folktale)</h3>
+      <ul>
+        <li>Cerita lama yang diwariskan <b>turun-temurun</b></li>
+        <li>Biasanya dimulai: <b>“Long ago...” / “Once upon a time...”</b></li>
+        <li>Selalu punya <b>nilai moral</b> (moral of the story)</li>
+        <li>Bisa klik kata kuning untuk melihat artinya!</li>
+      </ul>
+    </div>
+    <div class="card sumcard" style="background:var(--blue-l)">
+      <h3 style="color:var(--blue)">🗺️ Jenis &amp; Contoh</h3>
+      <ul>
+        <li><b>Legend</b>: Malin Kundang, Danau Toba, Roro Jonggrang</li>
+        <li><b>Fairy Tale</b>: Timun Mas, Bawang Merah Bawang Putih</li>
+        <li><b>Fable</b>: Si Kancil dan Buaya 🦌</li>
+        <li>Kisah asal mula tempat: pantai batu, danau, candi</li>
+      </ul>
+    </div>
+    <div class="card sumcard" style="background:var(--purple-l)">
+      <h3 style="color:var(--purple)">🌱 Nilai Moral Cerita</h3>
+      <ul>
+        <li><b>Malin Kundang</b>: sayangi orang tua, jangan lupa daratan</li>
+        <li><b>Roro Jonggrang</b>: jangan menipu orang lain</li>
+        <li><b>Danau Toba</b>: tepati janjimu</li>
+        <li><b>Timun Mas &amp; Bawang Putih</b>: keberanian &amp; hati yang baik menyelamatkan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bigbanner">🎯 5 cerita • 60 kata penting • 50 soal • Klik kata kuning = terjemahan! Dan pesan terbesarnya: <b>jadilah anak yang baik hati! 🌏✨</b></div>
+</section>
+
+<section class="slide" data-title="Refleksi">
+  <span class="badge">Refleksi</span>
+  <h2>Bagaimana Perasaanmu Hari Ini? 🪞</h2>
+  <p class="sub">Klik emoji yang paling sesuai dengan perasaanmu setelah belajar!</p>
+  <div class="refl-row">
+    <button class="refl" data-msg="Kerja bagus! Kamu sudah jago memahami cerita rakyat Nusantara! 🌟"><span class="em">😊</span><span>Paham sekali!</span></button>
+    <button class="refl" data-msg="Tidak apa-apa! Coba baca ulang cerita favoritmu dan baca lagi pembahasannya, ya. 💪"><span class="em">😐</span><span>Cukup paham</span></button>
+    <button class="refl" data-msg="Santai! Minta gurumu membacakan ceritanya sekali lagi. Kita belajar bersama-sama! 🤗"><span class="em">😕</span><span>Masih bingung</span></button>
+  </div>
+  <div id="reflMsg" class="refl-msg" style="display:none"></div>
+  <div class="card">
+    <h3>Coba jawab di bukumu ✏️</h3>
+    <ul style="margin-top:10px;padding-left:22px;font-weight:600;line-height:2">
+      <li>Cerita rakyat mana yang paling kamu sukai? Ceritakan alasanmu!</li>
+      <li>Nilai moral apa yang kamu pelajari dari Malin Kundang?</li>
+      <li>Tuliskan 3 kata baru favoritmu dari fitur translate beserta artinya!</li>
+      <li>Buat satu kalimat: <b>“My favorite folktale is ... because ...”</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-title="Thank You!">
+  <div class="card thanks">
+    <div style="font-size:3.6rem">🌟🌏🌟</div>
+    <h1>Thank You for Today!</h1>
+    <p class="sub" style="margin-top:10px">Kamu sudah membaca <b>5 cerita rakyat Nusantara</b> dan menjawab <b>50 pertanyaan</b>. Hebat sekali!</p>
+    <p style="font-weight:800;color:#475569">Great job, everyone! See you in the next lesson. 👋</p>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn primary" onclick="confetti();speak('Great job, everyone! Thank you for today! See you next time!')">🎉 Celebrate!</button>
+      <button class="btn ghost" onclick="show(0)">🔁 Kembali ke Awal</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="navbar">
+  <button class="navbtn" id="prevBtn" title="Sebelumnya">◀</button>
+  <span id="counter">1 / 22</span>
+  <button class="navbtn" id="nextBtn" title="Berikutnya">▶</button>
+</nav>
+
+<div class="overlay" id="menuOverlay">
+  <div class="menu-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3>📚 Daftar Slide</h3>
+      <button class="chip-btn" onclick="closeMenu()">✕ Tutup</button>
+    </div>
+    <div id="menuList"></div>
+  </div>
+</div>
+<script>
+/* ================= DATA SOAL CERITA 1: MALIN KUNDANG ================= */
+const Q1 = [
+  {type:"Detail Cerita 🔍", q:"Where did Malin Kundang live?",
+   opts:["In a big city","In a small village near the beach in West Sumatra","On a tall mountain","In the middle of the jungle"], a:1,
+   exp:"Paragraf 1: “in a small village near the beach in West Sumatra”. Ia tinggal bersama ibunya di rumah kayu kecil. 🏠"},
+  {type:"Pemahaman 📖", q:"What did Malin ask the captain?",
+   opts:["“Can I sleep on your ship?”","“Can I join your ship?”","“Can I buy your ship?”","“Can I eat on your ship?”"], a:1,
+   exp:"Paragraf 2: Malin bertanya, “Can I join your ship?” — ia ingin menjadi pelaut. ⛵"},
+  {type:"Pemahaman 📖", q:"Why did Malin want to join the ship?",
+   opts:["He wanted to be a sailor and find a better life.","He was angry with his mother.","The captain was his uncle.","He wanted to swim in the sea."], a:0,
+   exp:"Paragraf 2: “Malin wanted to be a sailor and find a better life.” Ia ingin masa depan yang lebih baik."},
+  {type:"Pemahaman 📖", q:"What did Malin promise his mother before he left?",
+   opts:["He promised to send money.","He promised to come back.","He promised to buy a house.","He promised to write letters."], a:1,
+   exp:"Paragraf 3: “Malin promised to come back.” Sayangnya, janjinya dia ingkari. 😢"},
+  {type:"Alur Cerita 🧭", q:"How was Malin's life after many years?",
+   opts:["He was still poor.","He was lost at sea.","He became rich and married a princess.","He became a fisherman."], a:2,
+   exp:"Paragraf 4: Malin menikahi putri dan menjadi sangat kaya — punya kapal besar, emas, dan pakaian bagus. 💰"},
+  {type:"Pemahaman 📖", q:"How did Malin treat his mother when she came to the beach?",
+   opts:["He hugged her happily.","He was ashamed of her and said, “I do not know you!”","He gave her gold and clothes.","He introduced her to his wife."], a:1,
+   exp:"Paragraf 6: Malin malu mengakui ibunya, berkata “Who are you, old woman? I do not know you!”, lalu mendorongnya. 💔"},
+  {type:"Detail Cerita 🔍", q:"What did the mother do after Malin pushed her away?",
+   opts:["She went home quietly.","She knelt on the beach and prayed.","She sailed with him.","She called the villagers."], a:1,
+   exp:"Paragraf 7: “She knelt on the beach and prayed. God, please punish my son.” Ia berlutut dan berdoa. 🙏"},
+  {type:"Alur Cerita 🧭", q:"What happened after the mother's prayer?",
+   opts:["Malin gave her money.","The weather became sunny.","A huge storm came and the ship broke into pieces.","The ship sailed home safely."], a:2,
+   exp:"Paragraf 7–8: Langit menjadi gelap, badai besar datang, ombak menghantam, dan kapal pecah berkeping-keping. ⛈️"},
+  {type:"Detail Cerita 🔍", q:"What did Malin turn into at the end of the story?",
+   opts:["Into a fish","Into a bird","Into a stone","Into a tree"], a:2,
+   exp:"Paragraf 8: “His body slowly turned into stone!” Konon batu itu masih ada di pantai hingga sekarang. 🪨"},
+  {type:"Nilai Moral 🌱", q:"What is the moral of the story?",
+   opts:["We must be rich to be happy.","We must love and respect our parents, never be ashamed of them.","Sailors have easy lives.","Storms are dangerous."], a:1,
+   exp:"Pesan cerita: sayangi dan hormati orang tua, jangan pernah malu mengakui mereka — jangan jadi anak yang lupa daratan! 💗"}
+];
+
+/* ================= DATA SOAL CERITA 2: RORO JONGGRANG ================= */
+const Q2 = [
+  {type:"Detail Cerita 🔍", q:"Where was the kingdom of Prambanan?",
+   opts:["In North Sumatra","In Central Java","In Bali","In Papua"], a:1,
+   exp:"Paragraf 1: “Long ago in Central Java, there was a beautiful kingdom called Prambanan.”"},
+  {type:"Detail Cerita 🔍", q:"Who attacked the kingdom of Prambanan?",
+   opts:["Bandung Bondowoso, a giant prince with his army","A big storm","Malin Kundang","The King of Bali"], a:0,
+   exp:"Paragraf 2: “A giant prince named Bandung Bondowoso attacked the kingdom with his army.”"},
+  {type:"Pemahaman 📖", q:"What did Bandung Bondowoso want from Roro Jonggrang?",
+   opts:["Her gold","Her horse","To marry her","To build a palace"], a:2,
+   exp:"Paragraf 2: Ia jatuh cinta pada kecantikan sang putri dan berkata, “You must marry me.” 💍"},
+  {type:"Pemahaman 📖", q:"What was Roro Jonggrang's condition (syarat)?",
+   opts:["Build one thousand temples in one night, before sunrise","Give her one thousand gold coins","Defeat her father","Bring her a magic dress"], a:0,
+   exp:"Paragraf 3: “you must build me one thousand temples in one night... finish before the sun rises.” 🌙"},
+  {type:"Detail Cerita 🔍", q:"Who helped Bandung Bondowoso build the temples?",
+   opts:["The villagers","His giants and spirits","The king's soldiers","Monkeys from the forest"], a:1,
+   exp:"Paragraf 3: “He called all his giants and spirits to help him.” Para raksasa dan makhluk halus itu bekerja sangat cepat."},
+  {type:"Alur Cerita 🧭", q:"What trick did Roro Jonggrang do?",
+   opts:["She hid all the stones.","She asked people to pound rice, burned hay, and made the roosters crow like morning.","She ran to another kingdom.","She fought the giant."], a:1,
+   exp:"Paragraf 5: Menumbuk padi, membakar jerami agar langit merah, dan membuat ayam jago berkokok — seolah-olah pagi telah datang! 🐓"},
+  {type:"Detail Cerita 🔍", q:"How many temples were finished?",
+   opts:["One thousand","Nine hundred ninety-nine (999)","Nine hundred (900)","Five hundred (500)"], a:1,
+   exp:"Paragraf 6: “There were only nine hundred ninety-nine — one temple was not finished!”"},
+  {type:"Alur Cerita 🧭", q:"What happened to Roro Jonggrang at the end?",
+   opts:["She married the giant.","She became a stone statue — the one thousandth temple.","She became a queen.","She ran to the forest."], a:1,
+   exp:"Paragraf 7: Dengan kekuatan sihirnya, Bandung menjadikan putri itu patung — candi ke-1000! 🗿"},
+  {type:"Detail Cerita 🔍", q:"Where can we see these temples today?",
+   opts:["At Lake Toba, North Sumatra","At Prambanan, Central Java","At the beach in West Sumatra","In the jungle of Borneo"], a:1,
+   exp:"Candi Prambanan ada di Jawa Tengah. Patung Roro Jonggrang konon ada di sana! 🏛️"},
+  {type:"Nilai Moral 🌱", q:"What is the moral of the story?",
+   opts:["We should not trick others — a trick can bring trouble.","Temples are easy to build.","Giants are kind animals.","Princesses must marry giants."], a:0,
+   exp:"Pesan cerita: jangan menipu orang lain. Roro Jonggrang menipu, dan ia pun mendapat akibatnya. Berpindahlah kebajikan! 🌱"}
+];
+
+/* ================= DATA SOAL CERITA 3: LEGENDA DANAU TOBA ================= */
+const Q3 = [
+  {type:"Detail Cerita 🔍", q:"What was Toba's job?",
+   opts:["A farmer","A fisherman","A sailor","A hunter"], a:1,
+   exp:"Paragraf 1: “there was a young fisherman named Toba.” Ia menangkap ikan di sungai setiap pagi. 🎣"},
+  {type:"Pemahaman 📖", q:"What did Toba catch one day?",
+   opts:["A big golden fish that could speak","A small black cat","An old shoe","A big crocodile"], a:0,
+   exp:"Paragraf 2: “It was a big golden fish!” Bahkan ikan itu bisa berbicara! 🐟"},
+  {type:"Pemahaman 📖", q:"What did the fish ask Toba to do?",
+   opts:["To eat her for dinner","To put her back in the water","To sell her at the market","To keep her in a bucket"], a:1,
+   exp:"Paragraf 2: “Please do not eat me... Put me back in the water, and I will help you.”"},
+  {type:"Alur Cerita 🧭", q:"What did the fish become?",
+   opts:["A boat","A bird","A beautiful woman, and Toba married her","A small island"], a:2,
+   exp:"Paragraf 3: “In a moment, the fish became a beautiful woman!” Toba pun menikahinya. 💑"},
+  {type:"Detail Cerita 🔍", q:"What was their son's name?",
+   opts:["Malin","Samosir","Bandung","Buto"], a:1,
+   exp:"Paragraf 4: “They had one son named Samosir.” Nama itulah yang kini jadi nama pulau!"},
+  {type:"Pemahaman 📖", q:"What secret must Toba keep?",
+   opts:["That their son was lazy","That his wife was a fish","That he had a magic boat","That he was very rich"], a:1,
+   exp:"Paragraf 4: “Never tell anyone that I was a fish. That is our secret.” 🤫"},
+  {type:"Alur Cerita 🧭", q:"Why was Toba angry with Samosir?",
+   opts:["Samosir ate all his lunch on the way to the rice field.","Samosir broke the boat.","Samosir did not go to school.","Samosir lost the fishing hook."], a:0,
+   exp:"Paragraf 5: Samosir lapar dan makan habis bekal makan siang ayahnya di jalan. “Father, I am sorry. I ate your lunch.” 🍱"},
+  {type:"Pemahaman 📖", q:"What bad words did Toba say when he was angry?",
+   opts:["“You are really the son of a fish!”","“You are a good boy!”","“I love you, son!”","“Let's go fishing!”"], a:0,
+   exp:"Paragraf 6: “You are really the son of a fish!” Dengan kata-kata itu, Toba membuka rahasia istri dan mengingkari janjinya. 💔"},
+  {type:"Alur Cerita 🧭", q:"What happened after the secret was out?",
+   opts:["Nothing happened","The sun became very hot","Thunder came and hard rain flooded the village","The river became dry"], a:2,
+   exp:"Paragraf 6: Guntur menggelegar dan hujan deras turun berhari-hari — desa pun terendam. ⛈️"},
+  {type:"Detail Cerita 🔍", q:"What is in the middle of Lake Toba now?",
+   opts:["A big stone","A temple","An island called Samosir Island","A giant's house"], a:2,
+   exp:"Paragraf 7: “In the middle of the lake, there is an island called Samosir Island — the name of the son.” 🏝️"}
+];
+
+/* ================= DATA SOAL CERITA 4: TIMUN MAS ================= */
+const Q4 = [
+  {type:"Pemahaman 📖", q:"Why did Mbok Srini want a child?",
+   opts:["She lived alone and felt lonely.","She wanted a worker.","The villagers asked her.","She wanted to be rich."], a:0,
+   exp:"Paragraf 1: “She lived alone and felt lonely. She wanted a child very much.”"},
+  {type:"Detail Cerita 🔍", q:"Who gave Mbok Srini the child?",
+   opts:["The king","An old woman","Buto Ijo, the green giant","A kind fisherman"], a:2,
+   exp:"Paragraf 1: “a green giant named Buto Ijo came to her house. I can give you a child...” 👹"},
+  {type:"Pemahaman 📖", q:"What was the agreement (kesepakatan) with the giant?",
+   opts:["Mbok Srini must pay gold.","When the girl was six years old, Mbok Srini must give her to the giant.","The child must work at the market.","The child must marry the giant."], a:1,
+   exp:"Paragraf 1: “but when she is six years old, you must give her to me.”"},
+  {type:"Detail Cerita 🔍", q:"Where was baby Timun Mas found?",
+   opts:["Inside a big cucumber","Inside a pumpkin","Under a banana tree","In the river"], a:0,
+   exp:"Paragraf 2: dari mentimun raksasa yang tumbuh dari biji ajaib — ada bayi cantik di dalamnya! 🥒"},
+  {type:"Pemahaman 📖", q:"Why is the girl called Timun Mas?",
+   opts:["She liked to eat cucumbers.","She was born in a garden.","The baby shone like gold — Timun Mas means Golden Cucumber.","Her father's name was Mas."], a:2,
+   exp:"Paragraf 2: “The baby shone like gold, so Mbok Srini named her Timun Mas — Golden Cucumber.” ✨"},
+  {type:"Pemahaman 📖", q:"What did Mbok Srini give to Timun Mas for protection?",
+   opts:["A big sword","A small magic bag with four things","A magic horse","A golden dress"], a:1,
+   exp:"Paragraf 4: “she gave her a small magic bag.” Isinya empat benda ajaib! 👝"},
+  {type:"Detail Cerita 🔍", q:"What were the four magic things in the bag?",
+   opts:["Rice, sugar, coffee, tea","Cucumber seeds, needles, salt, and shrimp paste","Gold, jewels, clothes, shoes","Bananas, apples, mangoes, bread"], a:1,
+   exp:"Paragraf 4: “cucumber seeds, needles, salt, and shrimp paste” — biji mentimun, jarum, garam, dan terasi!"},
+  {type:"Alur Cerita 🧭", q:"What did the cucumber seeds become?",
+   opts:["A big tree","A wide cucumber field","A river","A mountain"], a:1,
+   exp:"Paragraf 5: “Suddenly, a wide cucumber field grew everywhere.” Raksasa itu berhenti makan mentimun. 🥒🥒"},
+  {type:"Alur Cerita 🧭", q:"What did the shrimp paste become at the end?",
+   opts:["A big sea of hot boiling mud — the giant sank into it","A beautiful garden","A bamboo forest","A big rain"], a:0,
+   exp:"Paragraf 7: Terasi berubah menjadi laut lumpur panas yang mendidih, dan Buto Ijo tenggelam di dalamnya! 🌋"},
+  {type:"Nilai Moral 🌱", q:"What is the moral of the story?",
+   opts:["Giants are our friends.","Be brave and clever — cleverness can beat strength.","Do not eat cucumbers.","Always run away from problems."], a:1,
+   exp:"Pesan cerita: keberanian dan kecerdasan Timun Mas menyelamatkan nyawanya. Otak yang cerdik bisa mengalahkan kekuatan besar! 💪"}
+];
+
+/* ================= DATA SOAL CERITA 5: BAWANG MERAH BAWANG PUTIH ================= */
+const Q5 = [
+  {type:"Detail Cerita 🔍", q:"Who lived with Bawang Putih?",
+   opts:["Her grandmother","Her father, stepmother, and stepsister Bawang Merah","Her two brothers","She lived alone"], a:1,
+   exp:"Paragraf 1: setelah ibunya meninggal, ayahnya menikah lagi — ia punya ibu tiri dan saudara tiri, Bawang Merah."},
+  {type:"Detail Cerita 🔍", q:"How was Bawang Merah?",
+   opts:["Kind and patient","Lazy and spoiled","Smart and brave","Hard-working and quiet"], a:1,
+   exp:"Paragraf 1: “Bawang Merah was lazy and spoiled.” Ia malas dan manja. 😾"},
+  {type:"Pemahaman 📖", q:"What chores did Bawang Putih do every day?",
+   opts:["She slept and played all day.","She washed clothes, cleaned the house, and cooked the food.","She only swept the floor.","She went to the market."], a:1,
+   exp:"Paragraf 2: “She washed the clothes, cleaned the house, and cooked the food.” Semua pekerjaan rumah ia kerjakan!"},
+  {type:"Alur Cerita 🧭", q:"What happened when Bawang Putih washed clothes at the river?",
+   opts:["She caught a big fish.","Her stepmother's favorite shirt floated away.","She met a giant.","Her money was lost."], a:1,
+   exp:"Paragraf 3: Karena terlalu lelah, ia tak sadar baju favorit ibu tirinya hanyut terbawa sungai. 😱"},
+  {type:"Detail Cerita 🔍", q:"Who helped Bawang Putih find the shirt?",
+   opts:["A rich merchant","The village chief","An old woman in a small hut by the river","Her stepsister"], a:2,
+   exp:"Paragraf 4: Ia bertemu nenek tua di sebuah gubuk di tepi sungai. 👵"},
+  {type:"Pemahaman 📖", q:"What did Bawang Putih do for the old woman?",
+   opts:["Nothing — she went home.","She swept the floor, cooked rice, and got water — happily.","She broke the pots.","She slept all day."], a:1,
+   exp:"Paragraf 4: “sweep the floor, cook rice, and get water... Bawang Putih worked happily and did everything well.”"},
+  {type:"Pemahaman 📖", q:"What did Bawang Putih choose, and why?",
+   opts:["The big pumpkin — she was greedy.","The small pumpkin — she did not want to be greedy.","Both pumpkins.","No pumpkin at all."], a:1,
+   exp:"Paragraf 5: Ia memilih labu kecil “because she did not want to be greedy” — karena tidak mau serakah! 🎃"},
+  {type:"Detail Cerita 🔍", q:"What was inside Bawang Putih's pumpkin?",
+   opts:["Snakes and wasps","Rubbish and stones","Gold, jewels, and beautiful clothes","Rice and vegetables"], a:2,
+   exp:"Paragraf 6: “Wow! Gold, jewels, and beautiful clothes came out!” Hadiah untuk anak yang baik hati! 💎"},
+  {type:"Alur Cerita 🧭", q:"What came out of Bawang Merah's big pumpkin?",
+   opts:["Gold and jewels","Snakes, wasps, and rubbish","Beautiful clothes","A baby girl"], a:1,
+   exp:"Paragraf 7: “snakes, wasps, and rubbish came out!” Mereka berdua pun berteriak dan lari. 🐍🐝"},
+  {type:"Nilai Moral 🌱", q:"What is the moral of the story?",
+   opts:["Big pumpkins are always bad.","Good hearts bring good things, and bad hearts bring bad things.","We must be lazy at home.","Always ask for big gifts."], a:1,
+   exp:"Pesan cerita: hati yang baik membawa hal baik, hati yang buruk membawa hal buruk. Jadilah anak yang rajin, sabar, dan tidak serakah! 💖"}
+];
+
+/* ================= SUARA (TEXT TO SPEECH) ================= */
+let voices = [];
+let muted = false;
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices = speechSynthesis.getVoices().filter(function(v){ return /^en/i.test(v.lang); });
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+let readToken = 0, playBtn = null;
+function resetReader(){
+  if(playBtn){
+    playBtn.textContent = playBtn.dataset.orig;
+    playBtn.classList.remove('playing');
+    playBtn = null;
+  }
+}
+function speak(text){
+  if(muted || !('speechSynthesis' in window)) return;
+  readToken++; resetReader();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.05;
+  if(voices.length) u.voice = voices.find(function(v){ return /en[-_]US/i.test(v.lang); }) || voices[0];
+  speechSynthesis.speak(u);
+}
+function readSeq(btn){
+  readToken++;
+  const myId = readToken;
+  if(playBtn === btn){ speechSynthesis.cancel(); resetReader(); return; }
+  speechSynthesis.cancel(); resetReader();
+  const cont = btn.closest('.read-container');
+  if(!cont) return;
+  const texts = Array.from(cont.querySelectorAll('.saybtn[data-say]')).map(function(b){ return b.dataset.say; });
+  if(!texts.length) return;
+  playBtn = btn; btn.classList.add('playing'); btn.textContent = '⏹ Berhenti';
+  let i = 0;
+  (function next(){
+    if(myId !== readToken) return;
+    if(i >= texts.length){ readToken++; resetReader(); return; }
+    const u = new SpeechSynthesisUtterance(texts[i++]);
+    u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.05;
+    if(voices.length) u.voice = voices.find(function(v){ return /en[-_]US/i.test(v.lang); }) || voices[0];
+    u.onend = next;
+    u.onerror = function(){ if(myId === readToken){ readToken++; resetReader(); } };
+    speechSynthesis.speak(u);
+  })();
+}
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-say]');
+  if(el) speak(el.dataset.say);
+});
+
+/* ================= NAVIGASI SLIDE ================= */
+const slides = Array.from(document.querySelectorAll('.slide'));
+let cur = 0;
+function show(i){
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach(function(s, k){ s.classList.toggle('active', k === cur); });
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+  document.getElementById('progressFill').style.width = ((cur + 1) / slides.length * 100) + '%';
+  document.getElementById('prevBtn').disabled = (cur === 0);
+  document.getElementById('nextBtn').disabled = (cur === slides.length - 1);
+  window.scrollTo({top:0, behavior:'smooth'});
+  closeMenu();
+}
+function goTo(i){ show(i); }
+function nextSlide(){ show(cur + 1); }
+function prevSlide(){ show(cur - 1); }
+document.addEventListener('keydown', function(e){
+  if(e.target.matches('input, textarea, select')) return;
+  if(e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+  if(e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+});
+
+/* ================= MENU SLIDE ================= */
+function openMenu(){ document.getElementById('menuOverlay').classList.add('open'); }
+function closeMenu(){ document.getElementById('menuOverlay').classList.remove('open'); }
+const menuList = document.getElementById('menuList');
+slides.forEach(function(s, i){
+  const b = document.createElement('button');
+  b.className = 'menu-item';
+  b.innerHTML = '<span class="n">' + (i + 1) + '</span> ' + (s.dataset.title || ('Slide ' + (i + 1)));
+  b.onclick = function(){ show(i); };
+  menuList.appendChild(b);
+});
+document.getElementById('menuOverlay').addEventListener('click', function(e){
+  if(e.target === this) closeMenu();
+});
+
+/* ================= TOMBOL SUARA ================= */
+const muteBtn = document.getElementById('muteBtn');
+muteBtn.addEventListener('click', function(){
+  muted = !muted;
+  muteBtn.textContent = muted ? '🔇 Suara OFF' : '🔈 Suara ON';
+  if(muted){ speechSynthesis.cancel(); readToken++; resetReader(); }
+});
+
+/* ================= RENDER SOAL PILIHAN GANDA ================= */
+function renderMC(mountId, list, opt){
+  opt = opt || {};
+  const mount = document.getElementById(mountId);
+  let answered = 0, correct = 0;
+  list.forEach(function(item, idx){
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const optsHtml = item.opts.map(function(o, i){
+      return '<button class="opt" data-i="' + i + '"><span class="letter">' + 'ABCD'[i] + '.</span><span>' + o + '</span></button>';
+    }).join('');
+    card.innerHTML =
+      '<div class="q-head"><span class="q-num">' + (idx + 1) + '</span>' +
+      (item.type ? '<span class="q-type">' + item.type + '</span>' : '') +
+      '<span class="q-result"></span></div>' +
+      '<div class="q-text">' + item.q + '</div>' +
+      '<div class="opts">' + optsHtml + '</div>' +
+      '<button class="btn check" disabled>Cek Jawaban ✅</button>' +
+      '<div class="pembahasan" style="display:none"><b>💡 Pembahasan:</b> ' + item.exp + '</div>';
+    let picked = null, done = false;
+    card.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(done) return;
+        card.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        picked = parseInt(btn.dataset.i, 10);
+        card.querySelector('.check').disabled = false;
+      });
+    });
+    card.querySelector('.check').addEventListener('click', function(){
+      if(picked === null || done) return;
+      done = true; answered++;
+      const right = item.a;
+      card.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.dataset.i, 10) === right) b.classList.add('correct');
+        else if(parseInt(b.dataset.i, 10) === picked) b.classList.add('wrong');
+      });
+      const ok = (picked === right);
+      if(ok) correct++;
+      const res = card.querySelector('.q-result');
+      res.textContent = ok ? 'Benar! 🎉' : 'Belum tepat 😅';
+      res.style.color = ok ? 'var(--green)' : 'var(--red)';
+      card.querySelector('.pembahasan').style.display = 'block';
+      card.querySelector('.check').disabled = true;
+      if(opt.onAnswer) opt.onAnswer(answered, correct, list.length, ok);
+    });
+    mount.appendChild(card);
+  });
+}
+
+/* ================= SKOR GLOBAL 5 CERITA ================= */
+const SCORE = {per:{}};
+function handleAnswer(qid, storyIdx){
+  return function(ans, corr, total){
+    SCORE.per[qid] = {ans: ans, corr: corr};
+    document.getElementById('s' + storyIdx + 'Score').textContent = corr;
+    document.getElementById('s' + storyIdx + 'Done').textContent = 'Terjawab: ' + ans + '/' + total;
+    updateScoreSlide();
+    if(ans === total && corr === total) confetti();
+  };
+}
+function updateScoreSlide(){
+  let totAns = 0, totCorr = 0;
+  ['q1','q2','q3','q4','q5'].forEach(function(qid, i){
+    const p = SCORE.per[qid] || {ans: 0, corr: 0};
+    totAns += p.ans; totCorr += p.corr;
+    document.getElementById('r' + (i + 1)).textContent = p.corr + '/10';
+  });
+  document.getElementById('skorBig').textContent = totCorr + '/50';
+  const pct = Math.round(totCorr / 50 * 100);
+  let msg, emoji;
+  if(totAns === 0){ msg = 'Ayo kerjakan soal di slide tiap cerita, lalu kembali ke sini! 💪'; emoji = '🎓'; }
+  else if(totCorr === 50){ msg = '🏆 SEMPURNA! Kamu pahlawan cerita rakyat Nusantara!'; emoji = '👑'; }
+  else if(totCorr >= 45){ msg = '🌟 LUAR BIASA! Sedikit lagi sempurna!'; emoji = '🤩'; }
+  else if(totCorr >= 35){ msg = '👍 BAGUS SEKALI! Terus berlatih!'; emoji = '🎉'; }
+  else { msg = '💪 Jangan menyerah! Baca ulang ceritanya, ya!'; emoji = '📚'; }
+  document.getElementById('skorMsg').textContent = msg;
+  document.getElementById('skorEmoji').textContent = emoji;
+  document.getElementById('skorPct').textContent = 'Terjawab: ' + totAns + '/50 • Ketepatan: ' + pct + '%';
+  const banner = document.getElementById('skorBanner');
+  if(totAns === 50){
+    banner.innerHTML = '🎯 Skor akhir: <b>' + totCorr + '/50 (' + pct + '%)</b> — ' + (totCorr >= 45 ? 'Luar biasa! 🌟' : (totCorr >= 35 ? 'Bagus sekali! 👍' : 'Ayo baca ulang ceritanya! 💪'));
+  } else {
+    banner.innerHTML = '🎯 Kerjakan semua 50 soal agar skormu lengkap!';
+  }
+}
+
+/* ================= FITUR TRANSLATE (KLIK KATA KUNING) ================= */
+const trPop = document.createElement('div');
+trPop.id = 'trPop';
+document.body.appendChild(trPop);
+document.querySelectorAll('.tw[data-tr]').forEach(function(w){
+  w.classList.add('tr-word');
+  w.addEventListener('click', function(e){
+    e.stopPropagation();
+    trPop.innerHTML = '<b>' + w.textContent + '</b> = ' + w.dataset.tr;
+    trPop.style.display = 'block';
+    trPop.style.left = '0px'; trPop.style.top = '0px';
+    const r = w.getBoundingClientRect();
+    const popW = trPop.offsetWidth, popH = trPop.offsetHeight;
+    let left = Math.max(8, Math.min(r.left - 24, window.innerWidth - popW - 8));
+    let top = r.bottom + 8;
+    if(top + popH > window.innerHeight - 10) top = r.top - popH - 8;
+    if(top < 8) top = 8;
+    trPop.style.left = left + 'px';
+    trPop.style.top = top + 'px';
+    speak(w.textContent);
+  });
+});
+document.addEventListener('click', function(){ trPop.style.display = 'none'; });
+
+/* ================= REFLEKSI ================= */
+document.querySelectorAll('.refl').forEach(function(b){
+  b.addEventListener('click', function(){
+    const m = document.getElementById('reflMsg');
+    m.textContent = b.dataset.msg;
+    m.style.display = 'block';
+  });
+});
+
+/* ================= CONFETTI ================= */
+function confetti(n){
+  n = n || 90;
+  const colors = ['#f43f5e','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899'];
+  for(let k = 0; k < n; k++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = (Math.random() * 100) + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    c.style.animationDelay = (Math.random() * 0.6) + 's';
+    const size = (7 + Math.random() * 8) + 'px';
+    c.style.width = size; c.style.height = size;
+    if(Math.random() < 0.5) c.style.borderRadius = '50%';
+    document.body.appendChild(c);
+    setTimeout(function(){ c.remove(); }, 5400);
+  }
+}
+
+/* ================= INISIALISASI ================= */
+renderMC('q1', Q1, {onAnswer: handleAnswer('q1', 1)});
+renderMC('q2', Q2, {onAnswer: handleAnswer('q2', 2)});
+renderMC('q3', Q3, {onAnswer: handleAnswer('q3', 3)});
+renderMC('q4', Q4, {onAnswer: handleAnswer('q4', 4)});
+renderMC('q5', Q5, {onAnswer: handleAnswer('q5', 5)});
+updateScoreSlide();
+document.querySelectorAll('.readall').forEach(function(b){
+  b.dataset.orig = b.textContent;
+  b.addEventListener('click', function(){ readSeq(b); });
+});
+document.getElementById('prevBtn').addEventListener('click', prevSlide);
+document.getElementById('nextBtn').addEventListener('click', nextSlide);
+show(0);
+</script>
+</body>
+</html>
